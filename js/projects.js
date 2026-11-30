@@ -252,8 +252,9 @@ window.PROJECTS = [
     cats: ['experiment', 'art'], status: 'completed', year: '',
     tools: ['HTML', 'CSS', 'JavaScript'], color: 'orange', featured: false,
     blurb: 'Shift hue, saturation and brightness on the same drawings.',
-    images: ['coloring-1','character-1','blocking-2'],
+    images: ['coloring-3','coloring-1','character-1','blocking-2'],
     alts: [
+      'Horses in magenta, blue and yellow over a violet scribbled background, used in the colour experiment',
       'Anatomical collage used in the colour experiment',
       'Character sheet used in the colour experiment',
       'Roadside painting used in the colour experiment'

@@ -98,7 +98,7 @@ function renderArchive(){
   if(vmode==='gal'){
     $('#arch').innerHTML = '<div class="gal">'+list.map(function(p){
       var thumbs = {cytoquant:'assets/proj/cq-plate.webp', chromatolab:'assets/proj/cl-examples.webp'};
-      var th = thumbs[p.id] ? '<div class="th"><img src="'+thumbs[p.id]+'" alt="" loading="lazy"></div>' : p.id==='xeci' ? '<div class="th xth"><img src="assets/xeci/f2-wash.webp" alt="" loading="lazy"><img src="assets/xeci/f2-line.webp" alt="" loading="lazy"></div>' : p.images.length ? '<div class="th'+(p.special==='colourlab'?' shifted':'')+'"><img src="'+img(p.images[0])+'" alt="" loading="lazy"></div>' : '<div class="th gen"><span>'+p.no+'</span></div>';
+      var th = thumbs[p.id] ? '<div class="th"><img src="'+thumbs[p.id]+'" alt="" loading="lazy"></div>' : p.id==='xeci' ? '<div class="th xth"><img src="assets/xeci/f2-wash.webp" alt="" loading="lazy"><img src="assets/xeci/f2-line.webp" alt="" loading="lazy"></div>' : p.images.length ? '<div class="th"><img src="'+img(p.images[0])+'" alt="" loading="lazy"></div>' : '<div class="th gen"><span>'+p.no+'</span></div>';
       return '<a class="card" href="'+href(p)+'" style="'+style(p)+'">'+th+'<div class="bd"><div class="row mono"><span>No. '+p.no+'</span><span><i class="led '+ledFor(p.status)+'" aria-hidden="true"></i>'+SL[p.status]+'</span></div><h3>'+esc(p.title)+'</h3><p class="mono dim">'+esc(catLabels(p))+(p.year?' · '+p.year:'')+'</p></div></a>';
     }).join('')+'</div>';
   } else {
