@@ -29,43 +29,35 @@ function clock(){
 clock(); setInterval(clock, 20000);
 
 /* ---------------- HOME: selected work ---------------- */
+/* Mosaic tiles, in reading order. Size classes (t-*) live in style.css. */
+var TILES = [
+  {id:'cytoquant',   cls:'t-cyto',     src:'assets/proj/cq-plate.webp', alt:'Pipeline output on a held-out fluorescence image: nuclei outlined in cyan, with false positives in magenta and missed nuclei in yellow.', eager:true},
+  {id:'character',   cls:'t-char',     art:'character-1', eager:true},
+  {id:'collage',     cls:'t-collage',  art:'collage-relic'},
+  {id:'coloring',    cls:'t-coloring', art:'coloring-2'},
+  {id:'chromatolab', cls:'t-chroma',   src:'assets/proj/cl-examples.webp', alt:'Two simulated chromatograms with shaded peaks and a dashed true baseline.', contain:true},
+  {id:'blocking',    cls:'t-blocking', art:'blocking-1'},
+  {id:'title-ix',    cls:'t-tix',      art:'mockup-1'},
+  {id:'xeci',        cls:'t-xeci',     xeci:true},
+  {id:'pathoscape',  cls:'t-scape',    strata:true},
+  {id:'colourlab',   cls:'t-lab',      art:'coloring-3'}
+];
 function renderWork(){
-  var h = '';
-  var cy = byId('cytoquant'), ch = byId('chromatolab'), sc = byId('pathoscape'), tx = byId('title-ix');
-  h += '<a class="piece w-cyto" href="'+href(cy)+'" style="'+style(cy)+'">'+
-         '<span class="no" aria-hidden="true">'+cy.no+'</span>'+
-         '<div class="plate"><img src="assets/proj/cq-plate.webp" alt="Pipeline output on a held-out fluorescence image: nuclei outlined in cyan, with false positives in magenta and missed nuclei in yellow." loading="lazy"><span class="tag mono">Real output · held-out test image</span></div>'+
-         '<div class="txt"><h3>'+esc(cy.title)+'</h3><div class="cap">'+meta(cy)+'</div><p>'+esc(cy.blurb)+'</p><span class="go mono">Read the case study →</span></div></a>';
-  h += '<a class="piece w-chroma" href="'+href(ch)+'" style="'+style(ch)+'">'+
-         '<span class="no" aria-hidden="true">'+ch.no+'</span>'+
-         '<div class="plate"><img src="assets/proj/cl-examples.webp" alt="Two simulated chromatograms with shaded peaks and a dashed true baseline." loading="lazy"><span class="tag mono">Simulated data · true areas known</span></div>'+
-         '<div class="txt"><h3>'+esc(ch.title)+'</h3><div class="cap">'+meta(ch)+'</div><p>'+esc(ch.blurb)+'</p><span class="go mono">Read the case study →</span></div></a>';
-  h += '<a class="piece w-scape" href="'+href(sc)+'" style="'+style(sc)+'">'+
-         '<span class="no" aria-hidden="true">'+sc.no+'</span>'+
-         '<div class="plate"><svg id="strataSv" role="img" aria-label="Concept diagram: seven wavy horizontal layers with a lesion growing deeper in three stages."></svg><span class="tag mono">Concept sketch · not anatomy</span></div>'+
-         '<div class="txt"><h3>PathoScape: <em>Beneath the Skin</em></h3><div class="cap">'+meta(sc)+'</div><p>'+esc(sc.blurb)+'</p><span class="go mono">Read more →</span></div></a>';
-  h += '<a class="piece w-tix" href="'+href(tx)+'" style="'+style(tx)+'">'+
-         '<div class="stack"><img src="'+img('mockup-1')+'" width="1000" height="1250" alt="'+esc(tx.alts[0])+'" loading="lazy"><img src="'+img('mockup-3')+'" width="1000" height="1333" alt="'+esc(tx.alts[2])+'" loading="lazy"><img src="'+img('mockup-4')+'" width="1000" height="1333" alt="'+esc(tx.alts[3])+'" loading="lazy"><span class="no" aria-hidden="true">'+tx.no+'</span></div>'+
-         '<div class="txt"><h3>'+esc(tx.title)+'</h3><div class="cap">'+meta(tx)+'</div><p>'+esc(tx.blurb)+'</p><span class="go mono">View all 11 pieces →</span></div></a>';
-  var arts = ['collage','blocking','coloring','character'];
-  var covers = [['collage-relic',1.5],['blocking-1',1200/795],['coloring-2',564/910],['character-1',1124/910]];
-  h += '<div class="w-art">';
-  arts.forEach(function(id,i){
-    var p = byId(id);
-    h += '<a class="piece a'+(i+1)+'" href="'+href(p)+'" style="'+style(p)+'"><span class="no" aria-hidden="true">'+p.no+'</span>'+
-         '<div class="'+(i===0?'erase':'dith')+'"><img src="'+img(covers[i][0])+'" width="1000" height="'+Math.round(1000/covers[i][1])+'" style="--ar:'+covers[i][1].toFixed(3)+'" alt="'+esc(p.alts[ p.images.indexOf(covers[i][0]) ])+'" loading="lazy"></div>'+
-         '<div class="txt"><h3 style="font-size:clamp(22px,2.4vw,36px)">'+esc(p.title)+'</h3><div class="cap">'+meta(p)+'</div></div></a>';
-  });
-  var xe = byId('xeci');
-  h += '<a class="piece a5 xtile" href="'+href(xe)+'" style="'+style(xe)+'"><span class="no" aria-hidden="true">'+xe.no+'</span>'+
-       '<div class="xfig" id="xTile" role="img" aria-label="The mascot Xeci, a drawn character in colour wash, turning through six frames"><img class="xw" alt=""><img class="xl" alt=""></div>'+
-       '<div class="txt"><h3 style="font-size:clamp(22px,2.4vw,36px)">'+esc(xe.title)+'</h3><div class="cap">'+meta(xe)+'</div></div></a>';
-  h += '</div>';
+  var h = TILES.map(function(t){
+    var p = byId(t.id), media;
+    if(t.xeci) media = '<div class="media"><div class="xfig" id="xTile" role="img" aria-label="The mascot Xeci, a drawn character in colour wash, turning through six frames"><img class="xw" alt=""><img class="xl" alt=""></div></div>';
+    else if(t.strata) media = '<div class="media"><svg id="strataSv" viewBox="0 0 800 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Concept diagram: wavy horizontal layers with a lesion growing deeper in three stages."></svg></div>';
+    else {
+      var src = t.src || img(t.art), alt = t.alt || p.alts[p.images.indexOf(t.art)];
+      media = '<div class="media'+(t.contain?' contain':'')+'"><img src="'+src+'" alt="'+esc(alt)+'"'+(t.eager?'':' loading="lazy"')+'></div>';
+    }
+    var now = p.status==='in-development' ? '<span class="badge-now mono"><i class="led amber" aria-hidden="true"></i>In development</span>' : (p.status==='proposed' ? '<span class="badge-now mono"><i class="led idle" aria-hidden="true"></i>Proposed</span>' : '');
+    return '<a class="tile '+t.cls+'" href="'+href(p)+'" style="'+style(p)+'">'+media+now+
+      '<div class="info"><div><h3>'+esc(p.title)+'</h3><span class="kind mono">'+esc(catLabels(p))+(p.year?' · '+p.year:'')+'</span></div><span class="no" aria-hidden="true">'+p.no+'</span></div></a>';
+  }).join('');
   $('#workList').innerHTML = h;
   xeciTile($('#xTile'));
   window.strata($('#strataSv'));
-  $$('#workList .dith').forEach(function(w,i){ window.addDither(w, ['#3568C9','#242421','#242421'][i]); });
-  window.blockErase($('#workList .erase'), img('collage-plains'));
 }
 
 /* ---------------- HOME: status panel ---------------- */
@@ -123,7 +115,7 @@ function artHeader(p){
   if(p.id==='chromatolab') return '<div class="cs-art cs-real" style="background:#f6f3ec"><img src="assets/proj/cl-hero.webp" alt="A simulated chromatogram with eight shaded peaks, two of them overlapping, above a dashed line showing the true baseline."><span class="tag mono">Simulated chromatogram · true areas and baseline known</span></div>';
   if(p.id==='pathoscape') return '<div class="cs-art" style="background:radial-gradient(circle at 30% 30%,var(--lav),var(--peri) 55%,#cfd6e8 85%)"><svg id="csArt" role="img" aria-label="Concept diagram of skin-like layers with a lesion growing deeper in three stages." style="width:100%;display:block;max-height:66vh"></svg><span class="tag mono">Concept sketch · not anatomy</span></div>';
   if(p.id==='neuroimmune') return '<div class="cs-art" style="padding:28px 0;text-align:center"><pre class="helix" id="csArt" aria-hidden="true" style="font-family:var(--mono);font-size:14px;line-height:1.05;color:var(--c1);display:inline-block;text-align:left"></pre><span class="tag mono">Decorative helix</span></div>';
-  if(p.id==='pathophantom') return '<div class="cs-art" style="padding:24px 0;text-align:center;background:radial-gradient(circle at 50% 40%,var(--peri),transparent 70%),var(--off)"><pre id="csArt" aria-hidden="true" style="font-family:var(--mono);font-size:11px;line-height:1;display:inline-block;text-align:left"></pre><span class="tag mono">Decorative specimen</span></div>';
+  if(p.id==='pathophantom') return '<div class="cs-art" style="padding:24px 0;text-align:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--peri) 40%,transparent),transparent 70%),var(--bg2)"><pre id="csArt" aria-hidden="true" style="font-family:var(--mono);font-size:11px;line-height:1;display:inline-block;text-align:left"></pre><span class="tag mono">Decorative specimen</span></div>';
   return '';
 }
 function initArtHeader(p){
@@ -356,7 +348,6 @@ window.addEventListener('hashchange', route);
 /* ---------------- home init ---------------- */
 function buildHome(){
   renderWork(); renderStatus();
-  window.asciiSphere($('#sphere'), {w:54,h:27});
 }
 
 /* ---------------- menu + small things ---------------- */

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fatima Durkovic</title>
 <meta name="description" content="Fatima Durkovic is a University of Connecticut undergraduate studying Pathobiology, working across computational biology, scientific software, illustration and design.">
-<meta name="theme-color" content="#EEEDE7">
+<meta name="theme-color" content="#0D0D0C">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fatima Durkovic">
 <meta property="og:description" content="Pathobiology at UConn. Scientific software, illustration and design.">
 <meta property="og:image" content="assets/hero/share.jpg">
 <meta property="og:image:alt" content="Fatima Durkovic: Pathobiology, scientific software, illustration">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23EEEDE7'/%3E%3Ccircle cx='38' cy='28' r='20' fill='%23A89BD8'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23242421'%3EFD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0D0C'/%3E%3Ccircle cx='38' cy='28' r='20' fill='%23A89BD8'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23EDEBE4'%3EFD%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
@@ -31,7 +31,7 @@
     <a href="#contact" data-nav="contact">Contact</a>
   </nav>
   <div class="meta-top">
-    <span class="mono"><i class="led" aria-hidden="true"></i>v2.0 · <span id="clock">--:--</span> Cromwell, CT</span>
+    <span class="mono"><span id="clock">--:--</span> Cromwell, CT</span>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
@@ -41,51 +41,37 @@
 <!-- ===================== HOME ===================== -->
 <div id="v-home" data-view="home">
   <section class="hero wrap" id="top" aria-labelledby="hero-h">
-    <div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div><div class="orb c" aria-hidden="true"></div>
     <div class="hero-meta mono">
-      <span>FD—Archive</span>
+      <span>Pathobiology · UConn</span>
       <span><i class="led amber" aria-hidden="true"></i>Building CytoQuant &amp; ChromatoLab</span>
     </div>
 
     <h1 class="hero-title" id="hero-h">
-      <span>Things</span>
-      <span>that make</span>
-      <span class="l3">us <i class="ser">human</i></span>
+      <span>Things that make us </span><i class="ser">human</i>
     </h1>
 
-
-    <figure class="specimen" aria-label="Rotating ASCII specimen. Click to change its texture.">
-      <pre id="sphere" aria-hidden="true"></pre>
-      <figcaption class="mono dim">Spec. 0001</figcaption>
-    </figure>
-
     <div class="hero-note">
-      <div class="who">
-        <p class="ser" style="font-size:clamp(24px,2.6vw,36px);line-height:1.05">Interested in everything.</p>
-        <p><b>Fatima Durkovic</b>. Undergraduate at the University of Connecticut studying Pathobiology (Medical Biotechnology). Interests: medicine, biotechnology, computational biology, creative technology.</p>
-      </div>
+      <p class="who"><b>Fatima Durkovic</b>, undergraduate at the University of Connecticut studying Pathobiology (Medical Biotechnology). Illustration, scientific software and design.</p>
       <div class="stat">
-        <a class="chip" href="#work">Work ↓</a>
-        <a class="chip" href="#archive">Archive</a>
-        <a class="chip" href="#about">About</a>
+        <a class="chip solid" href="#work">View work</a>
         <a class="chip" href="assets/Fatima-Durkovic-Resume.pdf" download="Fatima-Durkovic-Resume.pdf">Résumé ↓</a>
       </div>
     </div>
   </section>
 
-  <section class="sec wrap" id="work" aria-labelledby="work-h">
-    <div class="sec-head"><span class="n mono">01</span><h2 class="t mono" id="work-h">Selected work</h2><span class="r mono dim">001–012</span></div>
-    <div class="work" id="workList"><noscript><p>Selected work needs JavaScript to display. Visit <a href="#archive">the archive</a> or write to me.</p></noscript></div>
+  <section class="wrap" id="work" aria-labelledby="work-h" style="scroll-margin-top:60px">
+    <h2 class="sr" id="work-h">Selected work</h2>
+    <div class="mosaic" id="workList"><noscript><p>Selected work needs JavaScript to display. Visit <a href="#archive">the archive</a> or write to me.</p></noscript></div>
     <div class="more-row"><span class="mono dim">12 entries, including smaller experiments</span><a href="#archive">Full archive →</a></div>
   </section>
 
   <section class="sec wrap" id="exploring" aria-labelledby="exp-h">
-    <div class="sec-head"><span class="n mono">02</span><h2 class="t mono" id="exp-h">Currently exploring</h2><span class="r mono dim" id="expUpd"></span></div>
+    <div class="sec-head"><span class="n mono">01</span><h2 class="t" id="exp-h">Currently exploring</h2><span class="r mono dim" id="expUpd"></span></div>
     <div class="status" id="statusPanel"></div>
   </section>
 
   <section class="sec wrap" id="about" aria-labelledby="about-h">
-    <div class="sec-head"><span class="n mono">03</span><h2 class="t mono" id="about-h">About</h2></div>
+    <div class="sec-head"><span class="n mono">02</span><h2 class="t" id="about-h">About</h2></div>
     <div class="about">
       <p class="lede">Pathobiology at UConn, with work in <em>scientific software</em> and illustration.</p>
       <div class="cols">
@@ -120,9 +106,9 @@
   </section>
 
   <section class="sec wrap" id="contact" aria-labelledby="contact-h">
-    <div class="sec-head"><span class="n mono">04</span><h2 class="t mono" id="contact-h">Contact</h2></div>
+    <h2 class="sr" id="contact-h">Contact</h2>
     <div class="contact">
-      <h2 style="font-weight:700">Contact</h2>
+      <h2 aria-hidden="true">Let’s <em>talk</em>.</h2>
       <div class="how">
         <p class="mono dim">Research opportunities and collaborations</p>
         <a class="mail" href="mailto:durkovicfatima@gmail.com">durkovicfatima@gmail.com</a>
@@ -169,7 +155,7 @@
 
 <script src="js/projects.js"></script>
 <script src="js/xeci.js"></script>
-  <script src="js/ascii.js"></script>
+<script src="js/ascii.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
