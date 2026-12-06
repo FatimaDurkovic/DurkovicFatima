@@ -114,7 +114,7 @@ function initPeek(root){
 /* section index + progress line */
 function initChrome(){
   var idx = $('#secidx'), links = $$('#secidx a'), secs = $$('[data-sec]'), prog = $('.progress'), sheet = $('#sheet');
-  var dark = {animation:1, contact:1};
+  var dark = {};
   function update(){
     var max = document.documentElement.scrollHeight - innerHeight;
     prog.style.setProperty('--prog', max > 0 ? (scrollY / max).toFixed(4) : 0);
@@ -279,7 +279,7 @@ function renderProject(id){
   var art = !SCI(p) && p.images.length && !p.special;
   var cls = SCI(p) ? 'cs-sci' : (art ? 'cs-artp' : 'cs-misc');
   var h = '<div class="wrap cs-top '+cls+'" style="'+style(p)+'"><a class="back tech" href="#archive">← Archive</a>'+
-    '<div class="cs-head"><div class="cs-title"><p class="tech"><span class="stamp">'+p.no+'</span></p><h1 class="'+(art?'':'disp')+'" tabindex="-1">'+esc(p.title)+'</h1>'+
+    '<div class="cs-head"><div class="cs-title"><p class="tech"><span class="stamp">'+p.no+'</span></p><h1 class="'+(art?'':'disp')+'" tabindex="-1">'+(art ? esc(p.title) : esc(p.title).replace(/^(\S+)/, '<i>$1</i>'))+'</h1>'+
     '<p class="cs-meta tech"><span>'+esc(p.field)+'</span><span>'+SL[p.status]+'</span>'+(p.year?'<span>'+p.year+'</span>':'')+(p.tools.length?'<span>Methods: '+esc(p.tools.join(', '))+'</span>':'')+'</p></div>'+
     '<p class="cs-sub">'+esc(p.sub)+'</p></div>';
   if(art) h += '<figure class="cs-hero" data-k="0" tabindex="0" role="button" aria-label="Open image 1 of '+p.images.length+'"><img src="'+img(p.images[0])+'" alt="'+esc(p.alts[0])+'"></figure>';
