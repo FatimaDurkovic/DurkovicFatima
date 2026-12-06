@@ -367,8 +367,8 @@ $('#lb').addEventListener('click', function(e){ if(e.target===this) this.close()
 /* ---------------- router ---------------- */
 var current = null, homeBuilt = false, archiveBuilt = false;
 var HOME_ANCHORS = {'':'top','home':'top','work':'work','research':'research','illustration':'illustration',
-  'animation':'animation','design':'design','catalog':'catalog','about':'about','experience':'experience','contact':'contact'};
-var NAV_OF = {work:'work',research:'work',illustration:'work',animation:'work',design:'work',catalog:'work',about:'about',experience:'about',contact:'contact'};
+  'animation':'animation','design':'design','catalog':'catalog','about':'about','contact':'contact'};
+var NAV_OF = {work:'work',research:'work',illustration:'work',animation:'work',design:'work',catalog:'work',about:'about',contact:'contact'};
 function setView(name){
   $$('[data-view]').forEach(function(v){ v.hidden = v.getAttribute('data-view')!==name; });
 }
@@ -390,7 +390,10 @@ function route(){
       if(changed) fitInline($('#v-home'));
       var t = (anchor && anchor!=='top') ? document.getElementById(anchor) : null;
       if(t) t.scrollIntoView({behavior: (changed||RM)?'auto':'smooth', block:'start'});
-      else window.scrollTo(0,0);
+      else {
+        window.scrollTo(0,0);
+        if(current !== null && window.Intro) window.Intro.play();   /* back to the top: play the intro again */
+      }
     } else {
       if(view==='archive') document.title = 'Archive — Fatima Durkovic';
       window.scrollTo(0,0);

@@ -244,23 +244,36 @@ function drawName(p){
 }
 
 /* ---------------- play ---------------- */
-var done = false, t0 = 0, revealed = 0;
+var done = false, t0 = 0, revealed = 0, run = 0;
 function finish(){
+  run++;                                  /* stops any loop still running */
   done = true;
   root.classList.add('show-site','show-scroll');
   drawName(progress());
 }
+/* each play gets its own loop; a newer play makes older loops stop */
+function play(){
+  if(RM){ finish(); return; }
+  var my = ++run;
+  EV.length = 0; schedule();
+  bands = []; bandsAt = -1e9; bits = []; lastIdx = -1; trail = [];
+  done = false; revealed = 0;
+  root.classList.remove('show-site','show-scroll');
+  root.classList.add('playing');
+  t0 = performance.now();
+  requestAnimationFrame(function loop(now){ if(my === run && tick(now)) requestAnimationFrame(loop); });
+}
+/* returns true while another frame is needed */
 function tick(now){
   var t = now - t0;
   if(revealed < 1 && t >= NAME_T + 450){ root.classList.add('show-site'); revealed = 1; }
   if(revealed < 2 && t >= NAME_T + 1350){ root.classList.add('show-scroll'); revealed = 2; }
   if(t >= NAME_T + 700){
     if(!done){ done = true; drawName(progress()); }
-    if(revealed < 2) requestAnimationFrame(tick);
-    return;
+    return revealed < 2;
   }
   drawFrame(t);
-  requestAnimationFrame(tick);
+  return true;
 }
 function fontsReady(){
   if(!document.fonts || !document.fonts.load) return Promise.resolve();
@@ -307,12 +320,12 @@ var h = location.hash.replace(/^#/, '');
 var opensOnIntro = (h === '' || h === 'home');
 layout();
 requestScroll();
+var ready = false, pending = false;
 fontsReady().then(function(){
   layout();
-  if(RM || !opensOnIntro){ finish(); return; }
-  schedule();
-  root.classList.add('playing');
-  t0 = performance.now();
-  requestAnimationFrame(tick);
+  ready = true;
+  if(pending || (opensOnIntro && !RM)) play(); else finish();
 });
+/* the router calls this when a visitor returns to the top of the index */
+window.Intro = {play: function(){ if(ready) play(); else pending = true; }};
 })();
