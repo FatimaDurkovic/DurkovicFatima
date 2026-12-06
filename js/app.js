@@ -307,7 +307,7 @@ $('#lb').addEventListener('click', function(e){ if(e.target===this) this.close()
 
 /* ---------------- router ---------------- */
 var current = null, homeBuilt = false, archiveBuilt = false;
-var HOME_ANCHORS = {'':'top','home':'top','work':'work','about':'about','contact':'contact','exploring':'exploring'};
+var HOME_ANCHORS = {'':'top','home':'top','start':'start','work':'work','about':'about','contact':'contact','exploring':'exploring'};
 function setView(name){
   $$('[data-view]').forEach(function(v){ v.hidden = v.getAttribute('data-view')!==name; });
 }

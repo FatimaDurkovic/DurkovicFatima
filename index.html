@@ -16,6 +16,7 @@
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className+=" js"</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,15 +41,27 @@
 
 <!-- ===================== HOME ===================== -->
 <div id="v-home" data-view="home">
-  <section class="hero wrap" id="top" aria-labelledby="hero-h">
+  <section class="intro" id="intro" aria-labelledby="intro-h">
+    <div class="intro-grain" aria-hidden="true"></div>
+    <div class="intro-copy" id="introCopy">
+      <h1 class="sr" id="intro-h">Hello, I am Fatima Durkovic. This is my site.</h1>
+      <p class="intro-line intro-hello" aria-hidden="true"><span>Hello, I am</span></p>
+      <div class="intro-slot" aria-hidden="true"><canvas id="introCv"></canvas><span class="intro-name">Fatima Durkovic.</span></div>
+      <p class="intro-line intro-site" aria-hidden="true"><span>this is my site!</span></p>
+    </div>
+    <a class="intro-scroll" href="#start" aria-label="Scroll down to the portfolio"><span>scroll down.</span></a>
+  </section>
+
+  <div class="sheet" id="sheet">
+  <section class="hero wrap" id="start" aria-labelledby="hero-h">
     <div class="hero-meta mono">
       <span>Pathobiology · UConn</span>
       <span><i class="led amber" aria-hidden="true"></i>Building CytoQuant &amp; ChromatoLab</span>
     </div>
 
-    <h1 class="hero-title" id="hero-h">
-      <span>Things that make us </span><i class="ser">human</i>
-    </h1>
+    <h2 class="hero-title" id="hero-h">
+      <span data-drift="-9">Things that make</span> <span data-drift="14">us <i class="ser">human</i></span>
+    </h2>
 
     <div class="hero-note">
       <p class="who"><b>Fatima Durkovic</b>, undergraduate at the University of Connecticut studying Pathobiology (Medical Biotechnology). Illustration, scientific software and design.</p>
@@ -121,6 +134,7 @@
       </div>
     </div>
   </section>
+  </div>
 </div>
 
 <!-- ===================== ARCHIVE ===================== -->
@@ -156,6 +170,7 @@
 <script src="js/projects.js"></script>
 <script src="js/xeci.js"></script>
 <script src="js/ascii.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
