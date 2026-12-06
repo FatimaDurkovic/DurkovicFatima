@@ -4,37 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fatima Durkovic</title>
-<meta name="description" content="Fatima Durkovic is a University of Connecticut undergraduate studying Pathobiology, working across computational biology, scientific software, illustration and design.">
-<meta name="theme-color" content="#0D0D0C">
+<meta name="description" content="Fatima Durkovic is a University of Connecticut undergraduate studying Pathobiology (Medical Biotechnology), working across computational biology, scientific software, illustration and design.">
+<meta name="theme-color" content="#0000FF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fatima Durkovic">
 <meta property="og:description" content="Pathobiology at UConn. Scientific software, illustration and design.">
 <meta property="og:image" content="assets/hero/share.jpg">
 <meta property="og:image:alt" content="Fatima Durkovic: Pathobiology, scientific software, illustration">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0D0C'/%3E%3Ccircle cx='38' cy='28' r='20' fill='%23A89BD8'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23EDEBE4'%3EFD%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230000FF'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='30' fill='%23F5F4ED'%3EFD%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.className+=" js"</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#work">Skip to work</a>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 
+<!-- SVG filters: rubber-stamp distress for technical labels -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="stamp" x="-5%" y="-20%" width="110%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.6" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+</svg>
+
 <header class="top">
-  <a class="wordmark" href="#home" aria-label="Fatima Durkovic, home">Fatima Durkovic<b>FD</b></a>
+  <a class="wordmark" href="#home" aria-label="Fatima Durkovic, index">Fatima Durkovic</a>
   <nav class="nav" id="nav" aria-label="Primary">
     <a href="#home" data-nav="home">Index</a>
-    <a href="#work" data-nav="work">Projects</a>
+    <a href="#work" data-nav="work">Work</a>
     <a href="#about" data-nav="about">About</a>
-    <a href="#archive" data-nav="archive">Archive</a>
     <a href="#contact" data-nav="contact">Contact</a>
   </nav>
-  <div class="meta-top">
-    <span class="mono"><span id="clock">--:--</span> Cromwell, CT</span>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
-  </div>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 </header>
 
 <main id="main" tabindex="-1">
@@ -49,89 +57,208 @@
       <div class="intro-slot" aria-hidden="true"><canvas id="introCv"></canvas><span class="intro-name">Fatima Durkovic.</span></div>
       <p class="intro-line intro-site" aria-hidden="true"><span>this is my site!</span></p>
     </div>
-    <a class="intro-scroll" href="#start" aria-label="Scroll down to the portfolio"><span>scroll down.</span></a>
+    <a class="intro-scroll" href="#work" aria-label="Scroll down to selected work"><span>scroll down.</span></a>
   </section>
 
   <div class="sheet" id="sheet">
-  <section class="hero wrap" id="start" aria-labelledby="hero-h">
-    <div class="hero-meta mono">
-      <span>Pathobiology · UConn</span>
-      <span><i class="led amber" aria-hidden="true"></i>Building CytoQuant &amp; ChromatoLab</span>
-    </div>
 
-    <h2 class="hero-title" id="hero-h">
-      <span data-drift="-9">Welcome!</span>
-    </h2>
+  <ol class="secidx" id="secidx" aria-label="Sections on this page">
+    <li><a href="#work"><b>01</b><span>Selected Work</span></a></li>
+    <li><a href="#research"><b>02</b><span>Research</span></a></li>
+    <li><a href="#development"><b>03</b><span>Development</span></a></li>
+    <li><a href="#illustration"><b>04</b><span>Illustration</span></a></li>
+    <li><a href="#animation"><b>05</b><span>Animation</span></a></li>
+    <li><a href="#design"><b>06</b><span>Design</span></a></li>
+    <li><a href="#catalog"><b>07</b><span>Archive</span></a></li>
+    <li><a href="#about"><b>08</b><span>About</span></a></li>
+    <li><a href="#experience"><b>09</b><span>Experience</span></a></li>
+    <li><a href="#contact"><b>10</b><span>Contact</span></a></li>
+  </ol>
 
-    <div class="hero-note">
-      <p class="who">Click on some of my works!</p>
-      <div class="stat">
-        <a class="chip solid" href="#work">View work</a>
-        <a class="chip" href="assets/Fatima-Durkovic-Resume.pdf" download="Fatima-Durkovic-Resume.pdf">Résumé ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap" id="work" aria-labelledby="work-h" style="scroll-margin-top:60px">
-    <h2 class="sr" id="work-h">Selected work</h2>
-    <div class="mosaic" id="workList"><noscript><p>Selected work needs JavaScript to display. Visit <a href="#archive">the archive</a> or write to me.</p></noscript></div>
-    <div class="more-row"><span class="mono dim">12 entries, including smaller experiments</span><a href="#archive">Full archive →</a></div>
-  </section>
-
-  <section class="sec wrap" id="exploring" aria-labelledby="exp-h">
-    <div class="sec-head"><span class="n mono">01</span><h2 class="t" id="exp-h">Currently exploring</h2><span class="r mono dim" id="expUpd"></span></div>
-    <div class="status" id="statusPanel"></div>
-  </section>
-
-  <section class="sec wrap" id="about" aria-labelledby="about-h">
-    <div class="sec-head"><span class="n mono">02</span><h2 class="t" id="about-h">About</h2></div>
-    <div class="about">
-      <p class="lede">Pathobiology at UConn, with work in <em>scientific software</em> and illustration.</p>
-      <div class="cols">
-        <dl class="fact"><dt class="mono">Education</dt>
-          <dd><b>University of Connecticut</b>, Storrs<br>Pathobiology, Medical Biotechnology concentration. Expected May 2029.</dd>
-          <dd>Previously at Tunxis (CT State Community College), 2025–26. Phi Theta Kappa.</dd></dl>
-        <dl class="fact"><dt class="mono">Where it's headed</dt>
-          <dd>Wherever it takes me.</dd></dl>
-        <dl class="fact"><dt class="mono">Lab &amp; coursework skills</dt>
-          <dd>Microscopy, aseptic technique, micropipetting, gel electrophoresis, spectrophotometry, Excel.</dd></dl>
-        <dl class="fact"><dt class="mono">Code &amp; computation</dt>
-          <dd>Python (NumPy, SciPy, pandas, pytest), MATLAB (Onramp), Git, Excel, HTML / CSS / JavaScript.</dd></dl>
-        <dl class="fact"><dt class="mono">Community</dt>
-          <dd>Kidney Disease Screening and Awareness Program: glucose, blood pressure and urinalysis screenings in underserved communities. English/Bosnian medical translation at Cantonal Hospital Gorazde, summer 2026.</dd></dl>
-        <dl class="fact"><dt class="mono">Creative tools</dt>
-          <dd>Photoshop, Clip Studio Paint, Procreate, Figma, Canva, Adobe Animate, ToonSquid, Blender. Languages: English, Bosnian.</dd></dl>
-      </div>
-      <div class="exp" aria-labelledby="exp2-h"><h3 class="mono" id="exp2-h">Experience</h3>
-        <div class="exp-g"><p class="mono dim">Clinical &amp; health</p>
-          <div class="exp-r"><span class="mono dim">Sep 2026 – now</span><div><b>Kidney Disease Screening and Awareness Program</b><i>Volunteer · Storrs, CT</i></div><p>Glucose, blood pressure and urinalysis screenings in underserved communities. Sets up and secures stations at 5+ events and keeps accurate logs.</p></div>
-          <div class="exp-r"><span class="mono dim">Jun – Jul 2026</span><div><b>Cantonal Hospital Gorazde</b><i>Volunteer, medical translator · Bosnia &amp; Herzegovina</i></div><p>English/Bosnian translation, 15 hours a week, for 25+ patients weekly.</p></div>
-          <div class="exp-r"><span class="mono dim">Summers 2023 – 25</span><div><b>Private household</b><i>At-home caregiver · Brooklyn, NY</i></div><p>20 hours a week of one-on-one mobility and personal care. Tracked intake and behavior in Excel, managed medication schedules and coordinated 32+ therapy appointments.</p></div>
-        </div>
-        <div class="exp-g"><p class="mono dim">Leadership &amp; community</p>
-          <div class="exp-r"><span class="mono dim">Oct 2026 – now</span><div><b>Office of Community Standards, UConn</b><i>Probation Review Committee member · Storrs, CT</i></div><p>Evaluates early-removal petitions as part of a student-led committee. Records are confidential.</p></div>
-          <div class="exp-r"><span class="mono dim">Jul 2026 – now</span><div><b>Independent art storefront</b><i>Designer and builder</i></div><p>A responsive online storefront for original art.</p></div>
-          <div class="exp-r"><span class="mono dim">Sep 2026 – now</span><div><b>Mansfield Senior Center</b><i>Volunteer · Mansfield, CT</i></div><p>Trains new volunteers, prepares and serves meals, supports office work.</p></div>
-        </div>
-      </div>
-
+  <!-- 01 · SELECTED WORK opener -->
+  <section class="opener" id="work" aria-labelledby="work-h" data-sec>
+    <div class="opener-in">
+      <p class="tech opener-k"><span>01</span><span>12 entries</span><span>2025–2026</span></p>
+      <h2 class="disp opener-t" id="work-h"><span>Selected</span><span>Work</span></h2>
+      <span class="g opener-g draw" data-g="radial" data-seed="7"></span>
+      <ul class="opener-legend tech" aria-label="Disciplines">
+        <li><a href="#research">Research</a></li><li><a href="#development">Development</a></li><li><a href="#illustration">Illustration</a></li><li><a href="#animation">Animation</a></li><li><a href="#design">Design</a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="sec wrap" id="contact" aria-labelledby="contact-h">
-    <h2 class="sr" id="contact-h">Contact</h2>
-    <div class="contact">
-      <h2 aria-hidden="true">Let’s <em>talk</em>.</h2>
-      <div class="how">
-        <p class="mono dim">Research opportunities and collaborations</p>
-        <a class="mail" href="mailto:durkovicfatima@gmail.com">durkovicfatima@gmail.com</a>
-        <div class="links">
-          <a class="chip" href="assets/Fatima-Durkovic-Resume.pdf" download="Fatima-Durkovic-Resume.pdf">Résumé (PDF) ↓</a>
-          <a class="chip" href="https://www.linkedin.com/in/fatimadurkovic/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="chip" href="https://github.com/FatimaDurkovic" target="_blank" rel="noopener">GitHub</a>
-          <a class="chip" href="https://fatimadurkovicport.carrd.co/" target="_blank" rel="noopener">Carrd</a>
+  <!-- 02 · RESEARCH : CytoQuant -->
+  <section id="research" aria-labelledby="research-h" data-sec>
+    <h2 class="sr" id="research-h">Research</h2>
+
+    <article class="p-cq" aria-labelledby="t-cq">
+      <div class="p-cq__in">
+        <p class="tech p-head"><span class="stamp">001</span><span>Research</span><span data-field="cytoquant"></span></p>
+        <h3 class="disp p-cq__t" id="t-cq"><a href="#p-cytoquant">CytoQuant</a></h3>
+        <figure class="p-cq__fig">
+          <div class="ht" data-ht="light" data-ht-resolve="view"><img src="assets/proj/cq-hero.webp" width="1068" height="396" alt="A held-out fluorescence test image with 119 annotated nuclei. Left: ground-truth outlines. Right: pipeline output, with correct nuclei in cyan, false positives in magenta and missed nuclei in yellow." loading="lazy"></div>
+          <figcaption class="cap"><b>Fig. 001-A</b> BBBC039 test image K01_s5_w1A. Ground truth left, pipeline output right: correct nuclei cyan, false positives magenta, missed nuclei yellow.</figcaption>
+        </figure>
+        <span class="g p-cq__cells draw" data-g="cells" data-seed="21"></span>
+        <div class="p-cq__body">
+          <p class="lead" data-blurb="cytoquant"></p>
+          <dl class="nums">
+            <div><dt>F1, tuned pipeline</dt><dd>0.915</dd></div>
+            <div><dt>F1, threshold baseline</dt><dd>0.763</dd></div>
+            <div><dt>Held-out images</dt><dd>50</dd></div>
+            <div><dt>Annotated nuclei</dt><dd>5,720</dd></div>
+          </dl>
+          <dl class="meta" data-meta="cytoquant"></dl>
+          <p class="links"><a href="#p-cytoquant">Case study →</a><a href="https://github.com/FatimaDurkovic/CytoQuant" target="_blank" rel="noopener">Repository ↗</a><a href="https://fatimadurkovic.github.io/CytoQuant/" target="_blank" rel="noopener">Project site ↗</a></p>
         </div>
+        <figure class="p-cq__plate">
+          <div class="ht" data-ht="duo" data-ht-resolve="hover" data-ht-cell="6" tabindex="0"><img src="assets/proj/cq-plate.webp" width="499" height="374" alt="Pipeline output on a held-out fluorescence image: nuclei outlined in cyan, with false positives in magenta and missed nuclei in yellow." loading="lazy"></div>
+          <figcaption class="cap"><b>Fig. 001-B</b> Halftone print of the pipeline output. Hover or focus for the original.</figcaption>
+        </figure>
       </div>
+    </article>
+
+    <!-- ChromatoLab -->
+    <article class="p-cl" aria-labelledby="t-cl">
+      <div class="p-cl__in">
+        <p class="tech p-head"><span class="stamp">002</span><span>Research</span><span data-field="chromatolab"></span></p>
+        <h3 class="p-cl__t" id="t-cl"><a href="#p-chromatolab"><span class="disp-i">Chromato</span><i class="ser">Lab</i></a></h3>
+        <figure class="p-cl__fig trace">
+          <div class="p-cl__scope">
+            <span class="tech lbl l1">CH-002 · Simulated chromatogram</span>
+            <span class="tech lbl l2">8 peaks · 2 overlapping</span>
+            <span class="tech lbl l3">True baseline: dashed</span>
+            <div class="trace-img"><img src="assets/proj/cl-hero.webp" width="1600" height="552" alt="A simulated chromatogram with eight shaded peaks, two of them overlapping, above a dashed line showing the true baseline." loading="lazy"></div>
+          </div>
+          <figcaption class="cap"><b>Fig. 002-A</b> Simulated chromatogram. True areas and baseline are stored separately from the signal.</figcaption>
+        </figure>
+        <div class="p-cl__body">
+          <p class="lead" data-blurb="chromatolab"></p>
+          <dl class="nums">
+            <div><dt>F1, best pipeline</dt><dd>0.982</dd></div>
+            <div><dt>Median area error</dt><dd>0.18%</dd></div>
+            <div><dt>Held-out runs</dt><dd>300</dd></div>
+          </dl>
+          <dl class="meta" data-meta="chromatolab"></dl>
+          <p class="links"><a href="#p-chromatolab">Case study →</a><a href="https://github.com/FatimaDurkovic/ChromatoLab" target="_blank" rel="noopener">Repository ↗</a><a href="https://fatimadurkovic.github.io/ChromatoLab/" target="_blank" rel="noopener">Project site ↗</a></p>
+        </div>
+        <figure class="p-cl__fit">
+          <img src="assets/proj/cl-fit.webp" width="1350" height="825" alt="A chromatogram segment where overlapping peaks are fitted with curves, with a residual plot underneath." loading="lazy">
+          <figcaption class="cap"><b>Fig. 002-B</b> Multi-peak fit with residual diagnostics.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- 03 · DEVELOPMENT -->
+  <section class="dev" id="development" aria-labelledby="dev-h" data-sec>
+    <header class="sec-h"><span class="tech">03</span><h2 class="disp" id="dev-h">Development</h2></header>
+    <ol class="dev-list" id="devList"></ol>
+    <div class="dev-now" id="devNow" aria-label="Current work"></div>
+  </section>
+
+  <!-- 04 · ILLUSTRATION -->
+  <section class="ill" id="illustration" aria-labelledby="ill-h" data-sec>
+    <h2 class="disp ill-t" id="ill-h">Illustration</h2>
+    <span class="g ill-thorn draw" data-g="thorn" data-seed="5"></span>
+    <div class="ill-grid">
+      <a class="pl pl-a" href="#p-collage"><div class="ht" data-ht="duo" data-ht-resolve="view"><img data-art="collage-relic" width="1000" height="1250" loading="lazy"></div><span class="cap"><b>007</b> Collage — Relic</span></a>
+      <a class="pl pl-b" href="#p-coloring"><img data-art="coloring-2" width="564" height="910" loading="lazy"><span class="cap"><b>009</b> Coloring</span></a>
+      <a class="pl pl-c" href="#p-blocking"><img data-art="blocking-1" width="1200" height="795" loading="lazy"><span class="cap"><b>008</b> Blocking</span></a>
+      <a class="pl pl-d" href="#p-collage"><img data-art="collage-plains" width="1500" height="1000" loading="lazy"><span class="cap"><b>007</b> Collage — Plains, stained</span></a>
+    </div>
+    <div class="sheet-contact" aria-labelledby="char-h">
+      <p class="tech sc-h"><span class="stamp">010</span><a href="#p-character" id="char-h">Character Work</a><span>Contact sheet · 4 frames</span></p>
+      <div class="sc-row">
+        <a class="sc-f" href="#p-character"><img data-art="character-1" width="1124" height="910" loading="lazy"><span class="tech">01</span></a>
+        <a class="sc-f" href="#p-character"><img data-art="character-2" width="1200" height="877" loading="lazy"><span class="tech">02</span></a>
+        <a class="sc-f" href="#p-character"><img data-art="character-3" width="373" height="507" loading="lazy"><span class="tech">03</span></a>
+        <a class="sc-f" href="#p-character"><img data-art="character-4" width="1172" height="576" loading="lazy"><span class="tech">04</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · ANIMATION -->
+  <section class="ani" id="animation" aria-labelledby="ani-h" data-sec>
+    <div class="ani-in">
+      <header class="ani-head">
+        <h2 class="disp" id="ani-h">Animation</h2>
+        <p class="tech"><span class="stamp">012</span><a href="#p-xeci">Xeci</a><span>Turnaround · 6 frames</span></p>
+      </header>
+      <a class="ani-turn" href="#p-xeci" aria-label="Xeci, turnaround animation. Open the project.">
+        <div class="xfig" id="xTile" role="img" aria-label="The mascot Xeci, a drawn character in colour wash, turning through six frames"><img class="xw" alt=""><img class="xl" alt=""></div>
+      </a>
+      <div class="film" id="film" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 06 · DESIGN -->
+  <section class="des" id="design" aria-labelledby="des-h" data-sec>
+    <header class="sec-h"><span class="tech">06</span><h2 class="disp" id="des-h">Design</h2></header>
+    <div class="des-grid">
+      <div class="des-tix">
+        <p class="tech p-head"><span class="stamp">006</span><a href="#p-title-ix">Title IX Awareness Campaign</a></p>
+        <p class="des-sub" data-sub="title-ix"></p>
+        <div class="contact-grid" id="tixGrid"></div>
+      </div>
+      <a class="des-lab" href="#p-colourlab">
+        <p class="tech p-head"><span class="stamp">011</span><span>Perception of Work</span></p>
+        <img data-art="coloring-3" width="1200" height="600" loading="lazy">
+        <span class="cap">Hue, saturation and brightness applied to the same drawings. Hover to shift. Open the experiment →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 07 · ARCHIVE (compact index) -->
+  <section class="cat" id="catalog" aria-labelledby="cat-h" data-sec>
+    <header class="sec-h"><span class="tech">07</span><h2 class="disp" id="cat-h">Archive</h2><a class="tech cat-more" href="#archive">Filter the archive →</a></header>
+    <ol class="idx-list" id="catList"></ol>
+  </section>
+
+  <!-- 08 · ABOUT -->
+  <section class="about" id="about" aria-labelledby="about-h" data-sec>
+    <h2 class="disp about-t" id="about-h">About</h2>
+    <div class="about-in">
+      <p class="about-lede">Undergraduate at the University of Connecticut, studying Pathobiology with a concentration in Medical Biotechnology. Expected May 2029. Interests: medicine, biotechnology, computational biology and creative technology.</p>
+      <dl class="facts">
+        <div><dt class="tech">Education</dt><dd><b>University of Connecticut</b>, Storrs. Pathobiology, Medical Biotechnology concentration. Expected May 2029.</dd><dd>Previously at Tunxis (CT State Community College), 2025–26. Phi Theta Kappa.</dd></div>
+        <div><dt class="tech">Lab and coursework skills</dt><dd>Microscopy, aseptic technique, micropipetting, gel electrophoresis, spectrophotometry, Excel.</dd></div>
+        <div><dt class="tech">Code and computation</dt><dd>Python (NumPy, SciPy, pandas, pytest), MATLAB (Onramp), Git, Excel, HTML / CSS / JavaScript.</dd></div>
+        <div><dt class="tech">Artistic disciplines</dt><dd>Illustration, collage, character design, animation, graphic design, 3D modelling.</dd></div>
+        <div><dt class="tech">Creative tools</dt><dd>Photoshop, Clip Studio Paint, Procreate, Figma, Canva, Adobe Animate, ToonSquid, Blender.</dd></div>
+        <div><dt class="tech">Languages</dt><dd>English, Bosnian.</dd></div>
+      </dl>
+      <span class="g about-burst" data-g="burst" data-seed="12"></span>
+    </div>
+  </section>
+
+  <!-- 09 · EXPERIENCE -->
+  <section class="exp" id="experience" aria-labelledby="exp-h" data-sec>
+    <header class="sec-h"><span class="tech">09</span><h2 class="disp" id="exp-h">Experience</h2></header>
+    <div class="exp-g"><h3 class="tech">Clinical and health</h3>
+      <div class="exp-r"><span class="tech">Sep 2026 – now</span><div><b>Kidney Disease Screening and Awareness Program</b><i>Volunteer · Storrs, CT</i></div><p>Glucose, blood pressure and urinalysis screenings in underserved communities. Sets up and secures stations at 5+ events and keeps accurate logs.</p></div>
+      <div class="exp-r"><span class="tech">Jun – Jul 2026</span><div><b>Cantonal Hospital Gorazde</b><i>Volunteer, medical translator · Bosnia &amp; Herzegovina</i></div><p>English/Bosnian translation, 15 hours a week, for 25+ patients weekly.</p></div>
+      <div class="exp-r"><span class="tech">Summers 2023 – 25</span><div><b>Private household</b><i>At-home caregiver · Brooklyn, NY</i></div><p>20 hours a week of one-on-one mobility and personal care. Tracked intake and behavior in Excel, managed medication schedules and coordinated 32+ therapy appointments.</p></div>
+    </div>
+    <div class="exp-g"><h3 class="tech">Leadership and community</h3>
+      <div class="exp-r"><span class="tech">Oct 2026 – now</span><div><b>Office of Community Standards, UConn</b><i>Probation Review Committee member · Storrs, CT</i></div><p>Evaluates early-removal petitions as part of a student-led committee. Records are confidential.</p></div>
+      <div class="exp-r"><span class="tech">Jul 2026 – now</span><div><b>Independent art storefront</b><i>Designer and builder</i></div><p>A responsive online storefront for original art.</p></div>
+      <div class="exp-r"><span class="tech">Sep 2026 – now</span><div><b>Mansfield Senior Center</b><i>Volunteer · Mansfield, CT</i></div><p>Trains new volunteers, prepares and serves meals, supports office work.</p></div>
+    </div>
+  </section>
+
+  <!-- 10 · CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-h" data-sec>
+    <h2 class="disp contact-t" id="contact-h">Contact</h2>
+    <div class="contact-in">
+      <p class="tech">Research opportunities and collaborations</p>
+      <a class="mail" href="mailto:durkovicfatima@gmail.com">durkovicfatima@gmail.com</a>
+      <ul class="contact-links">
+        <li><a href="assets/Fatima-Durkovic-Resume.pdf" download="Fatima-Durkovic-Resume.pdf">Résumé (PDF) ↓</a></li>
+        <li><a href="https://www.linkedin.com/in/fatimadurkovic/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/FatimaDurkovic" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://fatimadurkovicport.carrd.co/" target="_blank" rel="noopener">Carrd ↗</a></li>
+      </ul>
     </div>
   </section>
   </div>
@@ -140,12 +267,13 @@
 <!-- ===================== ARCHIVE ===================== -->
 <div id="v-archive" data-view="archive" hidden>
   <div class="wrap arch-h">
-    <h1 tabindex="-1">Arch<em>ive</em></h1>
+    <p class="tech"><span class="stamp">07</span> Archive · all entries</p>
+    <h1 class="disp" tabindex="-1">Archive</h1>
     <div class="tools">
       <div class="filters" id="filters" role="group" aria-label="Filter the archive"></div>
-      <div class="toggle" role="group" aria-label="View"><button class="chip" id="vGal" aria-pressed="true">Gallery</button><button class="chip" id="vIdx" aria-pressed="false">Index</button></div>
+      <div class="toggle" role="group" aria-label="View"><button class="tbtn" id="vIdx" aria-pressed="true">Index</button><button class="tbtn" id="vGal" aria-pressed="false">Plates</button></div>
     </div>
-    <p class="mono count" id="count" aria-live="polite"></p>
+    <p class="tech count" id="count" aria-live="polite"></p>
     <div id="arch"></div>
   </div>
 </div>
@@ -155,21 +283,27 @@
 
 </main>
 
-<footer class="wrap" id="homeFoot" style="padding-bottom:28px">
-  <div class="foot mono"><span>© 2026 Fatima Durkovic</span><span class="dim">Updated <span id="upd">2026-11-30</span></span><a href="#home">Back to top ↑</a></div>
+<footer class="foot" id="homeFoot">
+  <span>© 2026 Fatima Durkovic</span>
+  <span class="tech">Updated <span id="upd">2026-11-30</span></span>
+  <a class="totop" href="#home" aria-label="Back to top"><span class="g rabbit" data-g="rabbit"></span><span class="tech">Top</span></a>
 </footer>
+
+<img class="peek" id="peek" alt="" aria-hidden="true">
 
 <dialog class="lb" id="lb" aria-label="Image viewer">
   <div class="lb-in">
-    <div class="bar2 mono"><span id="lbCount" aria-live="polite"></span><button class="chip" id="lbClose">Close ✕</button></div>
+    <div class="bar2"><span class="tech" id="lbCount" aria-live="polite"></span><button class="tbtn" id="lbClose">Close ✕</button></div>
     <div class="fig"><img id="lbImg" alt=""></div>
-    <div class="bar2 mono"><button class="chip" id="lbPrev">← Prev</button><span id="lbCap"></span><button class="chip" id="lbNext">Next →</button></div>
+    <div class="bar2"><button class="tbtn" id="lbPrev">← Prev</button><span class="tech" id="lbCap"></span><button class="tbtn" id="lbNext">Next →</button></div>
   </div>
 </dialog>
 
 <script src="js/projects.js"></script>
 <script src="js/xeci.js"></script>
 <script src="js/ascii.js"></script>
+<script src="js/halftone.js"></script>
+<script src="js/graphics.js"></script>
 <script src="js/intro.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -79,7 +79,7 @@ function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Ma
 /* ---------- CytoQuant: schematic cell field (illustration, not a result) ---------- */
 window.cellField = function(canvas){
   var ctx = canvas.getContext('2d'), R = rng(7), cells = [], mouse = null, W=0, H=0, dpr=1, lastT=0;
-  var blue = '#3568C9', ink = '#242421';
+  var blue = '#3568C9', ink = '#171717';
   function layout(){
     var b = canvas.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio||1);
     W = Math.max(280,b.width); H = Math.max(180,b.height);
@@ -139,18 +139,18 @@ window.chromatogram = function(svg){
   }
   function path(a){ return 'M'+a.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join('L'); }
   var s = '';
-  for(var gx=0;gx<=10;gx++){ var X=padL+gx*(W-padL-padR)/10; s+='<line x1="'+X+'" y1="'+padT+'" x2="'+X+'" y2="'+(H-padB)+'" stroke="#242421" stroke-opacity=".12"/><line x1="'+X+'" y1="'+(H-padB)+'" x2="'+X+'" y2="'+(H-padB+6)+'" stroke="#242421"/>'; }
-  for(var gy=0;gy<=5;gy++){ var Y=padT+gy*(H-padB-padT)/5; s+='<line x1="'+padL+'" y1="'+Y+'" x2="'+(W-padR)+'" y2="'+Y+'" stroke="#242421" stroke-opacity=".12"/>'; }
-  s+='<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="#242421"/><line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(H-padB)+'" stroke="#242421"/>';
-  s+='<path d="'+path(bpts)+'" fill="none" stroke="#242421" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>';
-  s+='<path class="trace" d="'+path(pts)+'" fill="none" stroke="#EB8257" stroke-width="2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="'+(RM?0:1)+'"/>';
+  for(var gx=0;gx<=10;gx++){ var X=padL+gx*(W-padL-padR)/10; s+='<line x1="'+X+'" y1="'+padT+'" x2="'+X+'" y2="'+(H-padB)+'" stroke="#171717" stroke-opacity=".12"/><line x1="'+X+'" y1="'+(H-padB)+'" x2="'+X+'" y2="'+(H-padB+6)+'" stroke="#171717"/>'; }
+  for(var gy=0;gy<=5;gy++){ var Y=padT+gy*(H-padB-padT)/5; s+='<line x1="'+padL+'" y1="'+Y+'" x2="'+(W-padR)+'" y2="'+Y+'" stroke="#171717" stroke-opacity=".12"/>'; }
+  s+='<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="#171717"/><line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(H-padB)+'" stroke="#171717"/>';
+  s+='<path d="'+path(bpts)+'" fill="none" stroke="#171717" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>';
+  s+='<path class="trace" d="'+path(pts)+'" fill="none" stroke="#193DDC" stroke-width="2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="'+(RM?0:1)+'"/>';
   for(var q=0;q<peaks.length;q++){
     var p = pts[Math.round(peaks[q][0]*N)];
-    s+='<line x1="'+p[0]+'" y1="'+(p[1]-8)+'" x2="'+p[0]+'" y2="'+(p[1]-24)+'" stroke="#242421"/><text x="'+p[0]+'" y="'+(p[1]-30)+'" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#242421">P'+(q+1)+'</text>';
+    s+='<line x1="'+p[0]+'" y1="'+(p[1]-8)+'" x2="'+p[0]+'" y2="'+(p[1]-24)+'" stroke="#171717"/><text x="'+p[0]+'" y="'+(p[1]-30)+'" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#171717">P'+(q+1)+'</text>';
   }
-  s+='<text x="'+padL+'" y="'+(H-padB+30)+'" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#242421">TIME →</text>';
-  s+='<text x="'+(W-padR)+'" y="'+(H-padB+30)+'" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#242421">BASELINE - - -   SIGNAL ──</text>';
-  s+='<text x="'+(padL+8)+'" y="'+(padT+14)+'" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#242421">DETECTOR RESPONSE</text>';
+  s+='<text x="'+padL+'" y="'+(H-padB+30)+'" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#171717">TIME →</text>';
+  s+='<text x="'+(W-padR)+'" y="'+(H-padB+30)+'" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#171717">BASELINE - - -   SIGNAL ──</text>';
+  s+='<text x="'+(padL+8)+'" y="'+(padT+14)+'" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#171717">DETECTOR RESPONSE</text>';
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
   svg.setAttribute('preserveAspectRatio','xMidYMid meet');
   svg.innerHTML = s;
@@ -168,12 +168,12 @@ window.strata = function(svg){
   for(var i=0;i<7;i++){
     var y0=140+i*70, d='M0 '+y0;
     for(var x=0;x<=W;x+=20){ d+='L'+x+' '+(y0+Math.sin(x*.012+i*.9)*(7+i*2)).toFixed(1); }
-    s+='<path d="'+d+'" fill="none" stroke="#242421" stroke-width="'+(i%3===0?1.6:.8)+'" opacity="'+(.9-i*.08)+'"/>';
+    s+='<path d="'+d+'" fill="none" stroke="#171717" stroke-width="'+(i%3===0?1.6:.8)+'" opacity="'+(.9-i*.08)+'"/>';
   }
-  s+='<circle cx="400" cy="160" r="26" fill="#EB8257" fill-opacity=".85" stroke="#242421"/>';
-  s+='<ellipse cx="402" cy="310" rx="46" ry="38" fill="#EB8257" fill-opacity=".35" stroke="#242421" stroke-dasharray="3 4"/>';
-  s+='<ellipse cx="404" cy="470" rx="70" ry="56" fill="#EB8257" fill-opacity=".14" stroke="#242421" stroke-dasharray="2 6"/>';
-  s+='<g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#242421"><text x="30" y="120">SURFACE</text><text x="30" y="690">DEPTH ↓</text><text x="560" y="160">STAGE I · concept</text><text x="560" y="312">STAGE II · concept</text><text x="560" y="472">STAGE III · concept</text></g>';
+  s+='<circle cx="400" cy="160" r="26" fill="#193DDC" fill-opacity=".85" stroke="#171717"/>';
+  s+='<ellipse cx="402" cy="310" rx="46" ry="38" fill="#193DDC" fill-opacity=".35" stroke="#171717" stroke-dasharray="3 4"/>';
+  s+='<ellipse cx="404" cy="470" rx="70" ry="56" fill="#193DDC" fill-opacity=".14" stroke="#171717" stroke-dasharray="2 6"/>';
+  s+='<g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#171717"><text x="30" y="120">SURFACE</text><text x="30" y="690">DEPTH ↓</text><text x="560" y="160">STAGE I · concept</text><text x="560" y="312">STAGE II · concept</text><text x="560" y="472">STAGE III · concept</text></g>';
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
   svg.innerHTML=s;
 };

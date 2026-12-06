@@ -7,152 +7,210 @@ var $ = function(s, r){ return (r||document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function byId(id){ for(var i=0;i<P.length;i++) if(P[i].id===id) return P[i]; }
-function col(p){ return PAL[p.color] || PAL.blue; }
-function col2(p){ return PAL[p.accent2] || PAL.leaf; }
 function img(name){ return 'assets/art/'+name+'.webp'; }
 function catLabels(p){ return p.cats.map(function(c){ return CATS[c]; }).join(' · '); }
-function style(p){ return '--c1:'+col(p)+';--c2:'+col2(p); }
-function ledFor(s){ return s==='in-development' ? 'amber' : (s==='paused' ? 'idle' : ''); }
-function meta(p){
-  return '<span class="mono"><i class="led '+ledFor(p.status)+'" aria-hidden="true"></i>'+SL[p.status]+'</span>'+
-         '<span class="mono dim">'+esc(catLabels(p))+'</span>'+(p.year?'<span class="mono dim">'+p.year+'</span>':'');
-}
+function style(p){ return '--c1:'+(PAL[p.color]||PAL.blue); }
+function ledFor(s){ return s==='in-development' ? 'amber' : (s==='paused' || s==='proposed' ? 'idle' : ''); }
 function href(p){ return '#p-'+p.id; }
+var SCI = function(p){ return p.cats.indexOf('science')>-1 || p.cats.indexOf('software')>-1; };
 
-/* ---------------- clock ---------------- */
-function clock(){
-  var el = $('#clock'); if(!el) return;
-  try{
-    el.textContent = new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'America/New_York'}).format(new Date());
-  }catch(e){ el.textContent = ''; }
+/* any image named in a project's images[] → its alt text */
+var ALT = {};
+P.forEach(function(p){ (p.images||[]).forEach(function(f,i){ if(!ALT[f] && p.alts) ALT[f] = p.alts[i]; }); });
+
+/* representative preview for indexes */
+var THUMB = {cytoquant:'assets/proj/cq-plate.webp', chromatolab:'assets/proj/cl-examples.webp', xeci:'assets/xeci/f2-wash.webp'};
+function thumb(p){ return THUMB[p.id] || (p.images.length ? img(p.images[0]) : ''); }
+
+/* ---------------- shared: metadata ---------------- */
+function metaDl(p){
+  return '<dt>No.</dt><dd>'+p.no+'</dd><dt>Field</dt><dd>'+esc(p.field)+'</dd><dt>Year</dt><dd>'+(p.year||'—')+'</dd><dt>Status</dt><dd>'+SL[p.status]+'</dd>'+
+    (p.tools.length ? '<dt>Methods</dt><dd>'+esc(p.tools.join(', '))+'</dd>' : '');
 }
-clock(); setInterval(clock, 20000);
+function fillData(root){
+  $$('[data-meta]', root).forEach(function(el){ el.innerHTML = metaDl(byId(el.getAttribute('data-meta'))); });
+  $$('[data-blurb]', root).forEach(function(el){ el.textContent = byId(el.getAttribute('data-blurb')).blurb; });
+  $$('[data-sub]', root).forEach(function(el){ el.textContent = byId(el.getAttribute('data-sub')).sub; });
+  $$('[data-field]', root).forEach(function(el){ el.textContent = byId(el.getAttribute('data-field')).field; });
+  $$('img[data-art]', root).forEach(function(el){ var n = el.getAttribute('data-art'); el.src = img(n); el.alt = ALT[n] || ''; });
+}
 
-/* ---------------- HOME: selected work ---------------- */
-/* Mosaic tiles, in reading order. Size classes (t-*) live in style.css. */
-var TILES = [
-  {id:'cytoquant',   cls:'t-cyto',     src:'assets/proj/cq-plate.webp', alt:'Pipeline output on a held-out fluorescence image: nuclei outlined in cyan, with false positives in magenta and missed nuclei in yellow.', eager:true},
-  {id:'character',   cls:'t-char',     art:'character-1', eager:true},
-  {id:'collage',     cls:'t-collage',  art:'collage-relic'},
-  {id:'coloring',    cls:'t-coloring', art:'coloring-2'},
-  {id:'chromatolab', cls:'t-chroma',   src:'assets/proj/cl-examples.webp', alt:'Two simulated chromatograms with shaded peaks and a dashed true baseline.', contain:true},
-  {id:'blocking',    cls:'t-blocking', art:'blocking-1'},
-  {id:'title-ix',    cls:'t-tix',      art:'mockup-1'},
-  {id:'xeci',        cls:'t-xeci',     xeci:true},
-  {id:'pathoscape',  cls:'t-scape',    strata:true},
-  {id:'colourlab',   cls:'t-lab',      art:'coloring-3'}
-];
-function renderWork(){
-  var h = TILES.map(function(t){
-    var p = byId(t.id), media;
-    if(t.xeci) media = '<div class="media"><div class="xfig" id="xTile" role="img" aria-label="The mascot Xeci, a drawn character in colour wash, turning through six frames"><img class="xw" alt=""><img class="xl" alt=""></div></div>';
-    else if(t.strata) media = '<div class="media"><svg id="strataSv" viewBox="0 0 800 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Concept diagram: wavy horizontal layers with a lesion growing deeper in three stages."></svg></div>';
-    else {
-      var src = t.src || img(t.art), alt = t.alt || p.alts[p.images.indexOf(t.art)];
-      media = '<div class="media'+(t.contain?' contain':'')+'"><img src="'+src+'" alt="'+esc(alt)+'"'+(t.eager?'':' loading="lazy"')+'></div>';
-    }
-    var now = p.status==='in-development' ? '<span class="badge-now mono"><i class="led amber" aria-hidden="true"></i>In development</span>' : (p.status==='proposed' ? '<span class="badge-now mono"><i class="led idle" aria-hidden="true"></i>Proposed</span>' : '');
-    return '<a class="tile '+t.cls+'" href="'+href(p)+'" style="'+style(p)+'">'+media+now+
-      '<div class="info"><div><h3>'+esc(p.title)+'</h3><span class="kind mono">'+esc(catLabels(p))+(p.year?' · '+p.year:'')+'</span></div><span class="no" aria-hidden="true">'+p.no+'</span></div></a>';
+/* ---------------- HOME ---------------- */
+function renderDev(){
+  var art = {pathoscape:'<svg class="strata" viewBox="0 0 800 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Concept diagram: layers with a lesion growing deeper in three stages."></svg>',
+             neuroimmune:'<pre class="helix" aria-hidden="true"></pre>',
+             pathophantom:'<span class="g" data-g="radial" data-seed="31"></span>'};
+  $('#devList').innerHTML = ['neuroimmune','pathoscape','pathophantom'].map(function(id){
+    var p = byId(id);
+    return '<li class="dev-r"><span class="no">'+p.no+'</span><div><h3><a href="'+href(p)+'">'+esc(p.title)+'</a></h3>'+
+      '<p class="tech kv"><span class="stamp">'+SL[p.status]+'</span><span>'+esc(p.field)+'</span><span>'+(p.year||'')+'</span></p></div>'+
+      '<p>'+esc(p.blurb)+'</p><div class="art">'+art[id]+'</div></li>';
   }).join('');
-  $('#workList').innerHTML = h;
-  xeciTile($('#xTile'));
-  window.strata($('#strataSv'));
+  window.strata($('#devList .strata'));
+  window.asciiHelix($('#devList .helix'), {h:12, a:9});
+  var E = window.EXPLORING;
+  function list(h, a){ return '<div><h3 class="tech">'+h+'</h3><ul>'+a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>'; }
+  $('#devNow').innerHTML = list('Current', E.now.concat(E.building)) + list('Learning', E.learning) + list('Next', E.seeking);
+  $('#upd').textContent = E.updated;
+}
+function renderFilm(){
+  var X = window.XECI;
+  $('#film').innerHTML = X.names.map(function(n,i){
+    return '<div class="fr" data-i="'+i+'"><img src="assets/xeci/f'+(i+1)+'-wash.webp" alt="" loading="lazy"><img src="assets/xeci/f'+(i+1)+'-line.webp" alt="" loading="lazy"><span>'+(i+1)+'</span></div>';
+  }).join('');
+}
+function renderTix(){
+  var p = byId('title-ix');
+  $('#tixGrid').innerHTML = p.images.map(function(f,i){
+    return '<a href="'+href(p)+'"><img src="'+img(f)+'" alt="'+esc(p.alts[i])+'" loading="lazy"><span>'+String(i+1).padStart(2,'0')+'</span></a>';
+  }).join('');
+}
+function idxRow(p){
+  return '<li class="idx-r"><a href="'+href(p)+'" data-peek="'+thumb(p)+'"><span class="tech">'+p.no+'</span><span class="t">'+esc(p.title)+'</span>'+
+    '<span class="tech f">'+esc(p.field)+'</span><span class="tech y">'+(p.year||'—')+'</span><span class="tech s"><i class="led '+ledFor(p.status)+'" aria-hidden="true"></i>'+SL[p.status]+'</span></a></li>';
+}
+function renderCatalog(){ $('#catList').innerHTML = P.map(idxRow).join(''); }
+
+/* ---------------- Xeci turntable (home) ---------------- */
+function xeciTile(el, onFrame){
+  if(!el) return;
+  var w = el.querySelector('.xw'), l = el.querySelector('.xl'), k = 0, timer = null, hov = false;
+  function show(i){ k = (i+6)%6; w.src = 'assets/xeci/f'+(k+1)+'-wash.webp'; l.src = 'assets/xeci/f'+(k+1)+'-line.webp'; if(onFrame) onFrame(k); }
+  show(1);
+  if(RM) return;
+  function tick(){ if(!hov) show(k+1); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){ if(e[0].isIntersecting){ if(!timer) timer = setInterval(tick, 300); } else { clearInterval(timer); timer = null; } }, {threshold:.2}).observe(el);
+  } else timer = setInterval(tick, 300);
+  var tile = el.closest('a');
+  tile.addEventListener('pointermove', function(e){ hov = true; var r = el.getBoundingClientRect(); show(Math.floor(Math.max(0,Math.min(.999,(e.clientX-r.left)/r.width))*6)); });
+  tile.addEventListener('pointerleave', function(){ hov = false; });
 }
 
-/* ---------------- HOME: status panel ---------------- */
-function list(a){ return '<ul>'+a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'; }
-function renderStatus(){
-  var E = window.EXPLORING;
-  $('#expUpd').textContent = 'Last updated '+E.updated;
-  $('#upd').textContent = E.updated;
-  $('#statusPanel').innerHTML =
-    '<div class="panel p-now" style="--c1:var(--orange)"><h4>CURRENT <span><i class="led amber" aria-hidden="true"></i></span></h4>'+list(E.now.concat(E.building))+'</div>'+
-    '<div class="panel p-learn" style="--c1:var(--blue)"><h4>LEARNING</h4>'+list(E.learning)+'</div>'+
-    '<div class="panel p-seek" style="--c1:var(--leaf)"><h4>NEXT</h4>'+list(E.seeking)+'</div>';
+/* ---------------- motion helpers ---------------- */
+var revealIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+}, {threshold:.25, rootMargin:'0px 0px -8% 0px'}) : null;
+function reveal(els, cls){
+  els.forEach(function(el){ if(cls) el.classList.add(cls); if(RM || !revealIO) el.classList.add('in'); else revealIO.observe(el); });
+}
+function fitInline(root){            /* hand back the width a scaled inline word frees up */
+  var dx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dx')) || .6;
+  $$('.disp-i', root).forEach(function(el){
+    el.style.marginRight = '0px';
+    el.style.marginRight = (-el.offsetWidth * (1-dx))+'px';
+  });
+}
+
+/* cursor preview on index rows */
+function initPeek(root){
+  var pk = $('#peek'), fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(!fine) return;
+  root.addEventListener('pointerover', function(e){ var a = e.target.closest('[data-peek]'); if(!a || !a.getAttribute('data-peek')) return; pk.src = a.getAttribute('data-peek'); pk.classList.add('on'); });
+  root.addEventListener('pointerout', function(e){ var a = e.target.closest('[data-peek]'); if(a && !a.contains(e.relatedTarget)) pk.classList.remove('on'); });
+  root.addEventListener('pointermove', function(e){ pk.style.transform = 'translate('+(e.clientX+22)+'px,'+(e.clientY-60)+'px)'; });
+}
+
+/* section index + progress line */
+function initChrome(){
+  var idx = $('#secidx'), links = $$('#secidx a'), secs = $$('[data-sec]'), prog = $('.progress'), sheet = $('#sheet');
+  var dark = {animation:1, contact:1};
+  function update(){
+    var max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.setProperty('--prog', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    if($('#v-home').hidden){ idx.classList.remove('show'); return; }
+    idx.classList.toggle('show', sheet.getBoundingClientRect().top < innerHeight * .3);
+    var cur = null, mid = innerHeight * .45;
+    secs.forEach(function(s){ var r = s.getBoundingClientRect(); if(r.top <= mid && r.bottom > mid) cur = s.id; });
+    var onInk = !!dark[cur];
+    if(cur === 'research') onInk = $('.p-cl').getBoundingClientRect().top > mid;
+    idx.classList.toggle('dark', onInk);
+    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#'+cur); });
+  }
+  var t = false;
+  addEventListener('scroll', function(){ if(!t){ t = true; requestAnimationFrame(function(){ t = false; update(); }); } }, {passive:true});
+  addEventListener('resize', update);
+  update();
+  window.__chrome = update;
+}
+
+function buildHome(){
+  fillData($('#v-home'));
+  renderDev(); renderFilm(); renderTix(); renderCatalog();
+  var frames = $$('#film .fr');
+  xeciTile($('#xTile'), function(k){ frames.forEach(function(f,i){ f.classList.toggle('on', i===k); }); });
+  window.Graphics.scan($('#v-home'));
+  window.Halftone.scan($('#v-home'));
+  reveal($$('.pl, .sc-f, .p-cl__fit, .contact-grid, .ani-turn'), 'rv');
+  reveal($$('.trace'));
+  reveal($$('.dev-r, .facts > div, .exp-r, .lead, .about-lede'), 'rise');
+  fitInline($('#v-home'));
+  initPeek($('#catList'));
 }
 
 /* ---------------- ARCHIVE ---------------- */
-var filter = 'all', vmode = 'gal';
+var filter = 'all', vmode = 'idx';
 function matches(p){
   if(filter==='all') return true;
   if(filter==='in-development') return p.status==='in-development';
   return p.cats.indexOf(filter)>-1;
 }
 function renderFilters(){
-  var f = [['all','All']].concat(Object.keys(CATS).map(function(k){ return [k,CATS[k]]; })).concat([['in-development','In Development']]);
-  $('#filters').innerHTML = f.map(function(x){ return '<button class="chip" data-f="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+'</button>'; }).join('');
+  var f = [['all','All']].concat(Object.keys(CATS).map(function(k){ return [k,CATS[k]]; })).concat([['in-development','In development']]);
+  $('#filters').innerHTML = f.map(function(x){ return '<button class="tbtn" data-f="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+esc(x[1])+'</button>'; }).join('');
 }
 function renderArchive(){
   var list = P.filter(matches);
   $('#count').textContent = list.length+' of '+P.length+' entries';
-  if(!list.length){ $('#arch').innerHTML = '<p class="empty mono">Nothing filed here yet.</p>'; return; }
+  if(!list.length){ $('#arch').innerHTML = '<p class="empty tech">No entries in this category.</p>'; return; }
   if(vmode==='gal'){
-    $('#arch').innerHTML = '<div class="gal">'+list.map(function(p){
-      var thumbs = {cytoquant:'assets/proj/cq-plate.webp', chromatolab:'assets/proj/cl-examples.webp'};
-      var th = thumbs[p.id] ? '<div class="th"><img src="'+thumbs[p.id]+'" alt="" loading="lazy"></div>' : p.id==='xeci' ? '<div class="th xth"><img src="assets/xeci/f2-wash.webp" alt="" loading="lazy"><img src="assets/xeci/f2-line.webp" alt="" loading="lazy"></div>' : p.images.length ? '<div class="th"><img src="'+img(p.images[0])+'" alt="" loading="lazy"></div>' : '<div class="th gen"><span>'+p.no+'</span></div>';
-      return '<a class="card" href="'+href(p)+'" style="'+style(p)+'">'+th+'<div class="bd"><div class="row mono"><span>No. '+p.no+'</span><span><i class="led '+ledFor(p.status)+'" aria-hidden="true"></i>'+SL[p.status]+'</span></div><h3>'+esc(p.title)+'</h3><p class="mono dim">'+esc(catLabels(p))+(p.year?' · '+p.year:'')+'</p></div></a>';
+    $('#arch').innerHTML = '<div class="plates">'+list.map(function(p){
+      var th = p.id==='xeci' ? '<div class="th xth"><img src="assets/xeci/f2-wash.webp" alt="" loading="lazy"><img src="assets/xeci/f2-line.webp" alt="" loading="lazy"></div>'
+             : thumb(p) ? '<div class="th"><img src="'+thumb(p)+'" alt="" loading="lazy"></div>' : '<div class="th gen"><span>'+p.no+'</span></div>';
+      return '<a class="plate-c" href="'+href(p)+'">'+th+'<p class="tech">'+p.no+' · '+esc(p.field)+'</p><h3>'+esc(p.title)+'</h3><p class="tech">'+SL[p.status]+(p.year?' · '+p.year:'')+'</p></a>';
     }).join('')+'</div>';
   } else {
-    $('#arch').innerHTML = '<table class="idx"><thead><tr class="mono"><th>No.</th><th>Title</th><th>Discipline</th><th>Status</th><th>Year</th><th>Tools</th><th>Description</th></tr></thead><tbody>'+list.map(function(p){
-      return '<tr><td class="mono">'+p.no+'</td><td><a href="'+href(p)+'">'+esc(p.title)+'</a></td><td class="mono">'+esc(catLabels(p))+'</td><td class="mono"><i class="led '+ledFor(p.status)+'" aria-hidden="true"></i>'+SL[p.status]+'</td><td class="mono">'+(p.year||'—')+'</td><td class="mono">'+(p.tools.length?esc(p.tools.join(', ')):'—')+'</td><td class="d">'+esc(p.blurb)+'</td></tr>';
-    }).join('')+'</tbody></table>';
+    $('#arch').innerHTML = '<ol class="idx-list">'+list.map(idxRow).join('')+'</ol>';
   }
 }
 function initArchive(){
-  renderFilters(); renderArchive();
+  renderFilters(); renderArchive(); initPeek($('#arch'));
   $('#filters').addEventListener('click', function(e){
     var b = e.target.closest('button[data-f]'); if(!b) return;
     filter = b.getAttribute('data-f'); renderFilters(); renderArchive();
   });
-  $('#vGal').addEventListener('click', function(){ vmode='gal'; $('#vGal').setAttribute('aria-pressed','true'); $('#vIdx').setAttribute('aria-pressed','false'); renderArchive(); });
-  $('#vIdx').addEventListener('click', function(){ vmode='idx'; $('#vGal').setAttribute('aria-pressed','false'); $('#vIdx').setAttribute('aria-pressed','true'); renderArchive(); });
+  function setMode(m){ vmode = m; $('#vIdx').setAttribute('aria-pressed', m==='idx'); $('#vGal').setAttribute('aria-pressed', m==='gal'); renderArchive(); }
+  $('#vIdx').addEventListener('click', function(){ setMode('idx'); });
+  $('#vGal').addEventListener('click', function(){ setMode('gal'); });
 }
 
 /* ---------------- PROJECT / CASE STUDY ---------------- */
 function artHeader(p){
-  if(p.id==='cytoquant') return '<div class="cs-art cs-real" style="background:#0b1320"><img src="assets/proj/cq-hero.webp" alt="A held-out fluorescence test image with 119 annotated nuclei. Left: ground-truth outlines. Right: pipeline output, with correct nuclei in cyan, false positives in magenta and missed nuclei in yellow."><span class="tag mono">Real output · BBBC039 test image K01_s5_w1A · ground truth left, pipeline right</span></div>';
-  if(p.id==='chromatolab') return '<div class="cs-art cs-real" style="background:#f6f3ec"><img src="assets/proj/cl-hero.webp" alt="A simulated chromatogram with eight shaded peaks, two of them overlapping, above a dashed line showing the true baseline."><span class="tag mono">Simulated chromatogram · true areas and baseline known</span></div>';
-  if(p.id==='pathoscape') return '<div class="cs-art" style="background:radial-gradient(circle at 30% 30%,var(--lav),var(--peri) 55%,#cfd6e8 85%)"><svg id="csArt" role="img" aria-label="Concept diagram of skin-like layers with a lesion growing deeper in three stages." style="width:100%;display:block;max-height:66vh"></svg><span class="tag mono">Concept sketch · not anatomy</span></div>';
-  if(p.id==='neuroimmune') return '<div class="cs-art" style="padding:28px 0;text-align:center"><pre class="helix" id="csArt" aria-hidden="true" style="font-family:var(--mono);font-size:14px;line-height:1.05;color:var(--c1);display:inline-block;text-align:left"></pre><span class="tag mono">Decorative helix</span></div>';
-  if(p.id==='pathophantom') return '<div class="cs-art" style="padding:24px 0;text-align:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--peri) 40%,transparent),transparent 70%),var(--bg2)"><pre id="csArt" aria-hidden="true" style="font-family:var(--mono);font-size:11px;line-height:1;display:inline-block;text-align:left"></pre><span class="tag mono">Decorative specimen</span></div>';
+  if(p.id==='cytoquant') return '<div class="cs-art cs-real" style="background:#0b1320"><div class="ht" data-ht="light" data-ht-resolve="view"><img src="assets/proj/cq-hero.webp" width="1068" height="396" alt="A held-out fluorescence test image with 119 annotated nuclei. Left: ground-truth outlines. Right: pipeline output, with correct nuclei in cyan, false positives in magenta and missed nuclei in yellow."></div><span class="tag tech">Real output · BBBC039 test image K01_s5_w1A · ground truth left, pipeline right</span></div>';
+  if(p.id==='chromatolab') return '<div class="cs-art cs-real trace" style="background:#fff;padding:20px"><div class="trace-img"><img src="assets/proj/cl-hero.webp" width="1600" height="552" alt="A simulated chromatogram with eight shaded peaks, two of them overlapping, above a dashed line showing the true baseline."></div><span class="tag tech">Simulated chromatogram · true areas and baseline known</span></div>';
+  if(p.id==='pathoscape') return '<div class="cs-art" style="background:var(--powder)"><svg id="csArt" role="img" aria-label="Concept diagram of skin-like layers with a lesion growing deeper in three stages." style="width:100%;display:block;max-height:66vh"></svg><span class="tag tech">Concept sketch · not anatomy</span></div>';
+  if(p.id==='neuroimmune') return '<div class="cs-art" style="padding:28px 0;text-align:center;background:#fff"><pre id="csArt" aria-hidden="true" style="font-family:var(--mono);font-size:14px;line-height:1.05;color:var(--cobalt);display:inline-block;text-align:left"></pre><span class="tag tech">Decorative helix</span></div>';
+  if(p.id==='pathophantom') return '<div class="cs-art" style="padding:24px 0;text-align:center;background:var(--ink);color:var(--powder)"><span class="g draw" data-g="radial" data-seed="31" style="width:min(420px,70%);margin:0 auto"></span><span class="tag tech">Decorative instrument dial</span></div>';
   return '';
 }
 function initArtHeader(p){
   var el = $('#csArt'); if(!el) return;
   if(p.id==='pathoscape') window.strata(el);
   else if(p.id==='neuroimmune') window.asciiHelix(el,{h:18,a:12});
-  else if(p.id==='pathophantom') window.asciiSphere(el,{w:56,h:26});
-}
-/* ---------------- Xeci: turntable ---------------- */
-var XF = [1,2,3,4,5,6];
-function xeciTile(el){
-  if(!el) return;
-  var w = el.querySelector('.xw'), l = el.querySelector('.xl'), k = 0, timer = null, hov = false;
-  function show(i){ k = (i+6)%6; w.src = 'assets/xeci/f'+(k+1)+'-wash.webp'; l.src = 'assets/xeci/f'+(k+1)+'-line.webp'; }
-  show(1);
-  if(RM) return;
-  function tick(){ if(!hov) show(k+1); }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(e){ if(e[0].isIntersecting){ if(!timer) timer = setInterval(tick, 260); } else { clearInterval(timer); timer = null; } }, {threshold:.2}).observe(el);
-  } else timer = setInterval(tick, 260);
-  var tile = el.closest('a');
-  tile.addEventListener('pointermove', function(e){ hov = true; var r = el.getBoundingClientRect(); show(Math.floor(Math.max(0,Math.min(.999,(e.clientX-r.left)/r.width))*6)); });
-  tile.addEventListener('pointerleave', function(){ hov = false; });
 }
 function xeciPage(){
   var X = window.XECI, modes = [['line','Line'],['colour','Colour'],['haze','Haze'],['ascii','ASCII']];
   var h = '<div class="xstage-w" style="grid-column:1/13">'+
-    '<div class="xbar"><div class="xmodes" role="group" aria-label="Treatment">'+modes.map(function(m,i){ return '<button class="chip" data-m="'+m[0]+'" aria-pressed="'+(i===1)+'">'+m[1]+'</button>'; }).join('')+'</div>'+
-    '<div class="xplay"><button class="chip" id="xPlay" aria-pressed="true">Turn</button></div></div>'+
+    '<div class="xbar"><div class="xmodes" role="group" aria-label="Treatment">'+modes.map(function(m,i){ return '<button class="tbtn" data-m="'+m[0]+'" aria-pressed="'+(i===1)+'">'+m[1]+'</button>'; }).join('')+'</div>'+
+    '<div class="xplay"><button class="tbtn" id="xPlay" aria-pressed="true">Turn</button></div></div>'+
     '<div class="xstage" id="xStage" tabindex="0" role="group" aria-roledescription="turntable" aria-label="Xeci turnaround. Drag, or use the left and right arrow keys, to turn her.">'+
       '<div class="xfig2" data-mode="colour"><img class="xw" alt=""><img class="xl" alt="" ><pre class="xa" aria-hidden="true"></pre></div>'+
     '</div>'+
-    '<div class="xbar xb2"><input type="range" id="xRange" min="0" max="5" value="0" aria-label="Frame"><span class="mono" id="xCap" aria-live="polite"></span></div></div>';
+    '<div class="xbar xb2"><input type="range" id="xRange" min="0" max="5" value="0" aria-label="Frame"><span class="tech" id="xCap" aria-live="polite"></span></div></div>';
   h += '<section class="cs-sec"><h2>Turnaround</h2><div class="c"><p>Six frames, one full turn.</p></div></section><div class="xstrip" id="xStrip">'+
-    X.names.map(function(n,i){ return '<button class="xf" data-i="'+i+'" aria-label="Show frame '+(i+1)+', '+n+'"><span class="xfi"><img src="assets/xeci/f'+(i+1)+'-wash.webp" alt=""><img src="assets/xeci/f'+(i+1)+'-line.webp" alt=""></span><span class="mono dim">'+(i+1)+' · '+n+'</span></button>'; }).join('')+'</div>';
+    X.names.map(function(n,i){ return '<button class="xf" data-i="'+i+'" aria-label="Show frame '+(i+1)+', '+n+'"><span class="xfi"><img src="assets/xeci/f'+(i+1)+'-wash.webp" alt=""><img src="assets/xeci/f'+(i+1)+'-line.webp" alt=""></span><span class="tech">'+(i+1)+' · '+n+'</span></button>'; }).join('')+'</div>';
   h += '<section class="cs-sec"><h2>Four treatments</h2><div class="c"><ul class="feat plain"><li><span><b>Line.</b> The drawings as drawn.</span></li><li><span><b>Colour.</b> A blue wash, printed slightly off-register under the lines.</span></li><li><span><b>Haze.</b> The same, blurred out of focus.</span></li><li><span><b>ASCII.</b> Each frame sampled into text characters.</span></li></ul></div></section>';
-  h += '<section class="cs-sec"><h2>Colour sheet</h2><div class="c"><p>The original colour reference: front and side views with their texture panels.</p></div></section><div class="cs-figs" style="grid-column:1/13"><figure><img src="assets/xeci/sheet.webp" alt="Colour reference sheet of the mascot Xeci: a front view and a side view in pink, blue and cyan flat colour, with square, triangular and circular texture panels beside each." loading="lazy" style="max-width:100%"><figcaption class="mono dim">Colour reference sheet.</figcaption></figure></div>';
+  h += '<section class="cs-sec"><h2>Colour sheet</h2><div class="c"><p>The original colour reference: front and side views with their texture panels.</p></div></section><div class="cs-figs" style="grid-column:1/13"><figure><img src="assets/xeci/sheet.webp" alt="Colour reference sheet of the mascot Xeci: a front view and a side view in pink, blue and cyan flat colour, with square, triangular and circular texture panels beside each." loading="lazy" style="max-width:100%"><figcaption>Colour reference sheet.</figcaption></figure></div>';
   h += '<section class="cs-sec"><h2>Parts</h2><div class="c"><p>The sheet’s texture panels, cut apart.</p></div></section><div class="xparts">'+['p1','p2','p3','p4','p5','p6'].map(function(k,i){ return '<img src="assets/xeci/'+k+'.webp" alt="Texture panel '+(i+1)+' of 6 from the colour sheet: abstract blocks of pink, cyan and blue." loading="lazy">'; }).join('')+'</div>';
   return h;
 }
@@ -170,8 +228,8 @@ function initXeci(){
     clearInterval(timer); timer = null;
     if(on){ timer = setInterval(function(){ show(k+1); }, 220); }
   }
-  $$('.xmodes .chip').forEach(function(b){ b.addEventListener('click', function(){
-    $$('.xmodes .chip').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); fig.setAttribute('data-mode', b.getAttribute('data-m'));
+  $$('.xmodes .tbtn').forEach(function(b){ b.addEventListener('click', function(){
+    $$('.xmodes .tbtn').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); fig.setAttribute('data-mode', b.getAttribute('data-m'));
   }); });
   playB.addEventListener('click', function(){ setPlay(!playing); });
   range.addEventListener('input', function(){ setPlay(false); show(+range.value); });
@@ -188,75 +246,89 @@ function initXeci(){
 function caseBody(p){
   var c = p.case, h = '';
   if(c){
-    h += '<p class="cs-lede">'+esc(c.lede)+'</p><aside class="cs-note mono">'+esc(c.note)+'</aside>';
-    if(c.links) h += '<div class="cs-links">'+c.links.map(function(l){ return '<a class="chip" href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'; }).join('')+'</div>';
+    h += '<p class="cs-lede">'+esc(c.lede)+'</p><aside class="cs-note">'+esc(c.note)+'</aside>';
+    if(c.links) h += '<div class="cs-links">'+c.links.map(function(l){ return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'; }).join('')+'</div>';
     c.sections.forEach(function(s){
       h += '<section class="cs-sec"><h2>'+esc(s.h)+'</h2><div class="c">';
       if(s.p) h += '<p>'+esc(s.p)+'</p>';
       if(s.table){
         var T = s.table;
-        h += '<div class="tblw" tabindex="0" role="region" aria-label="'+esc(s.h)+'"><table class="rt"><caption class="mono dim">'+esc(T.cap)+'</caption><thead><tr>'+T.head.map(function(x,i){ return '<th scope="col"'+(i?' class="n"':'')+'>'+esc(x)+'</th>'; }).join('')+'</tr></thead><tbody>'+
-          T.rows.map(function(r){ return '<tr>'+r.map(function(x,i){ return i? '<td class="n">'+(x?esc(x):'<span class="dim">–</span>')+'</td>' : '<th scope="row">'+esc(x)+'</th>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div>'+(T.foot?'<p class="tfoot">'+esc(T.foot)+'</p>':'');
+        h += '<div class="tblw" tabindex="0" role="region" aria-label="'+esc(s.h)+'"><table class="rt"><caption class="tech">'+esc(T.cap)+'</caption><thead><tr>'+T.head.map(function(x,i){ return '<th scope="col"'+(i?' class="n"':'')+'>'+esc(x)+'</th>'; }).join('')+'</tr></thead><tbody>'+
+          T.rows.map(function(r){ return '<tr>'+r.map(function(x,i){ return i? '<td class="n">'+(x?esc(x):'–')+'</td>' : '<th scope="row">'+esc(x)+'</th>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div>'+(T.foot?'<p class="tfoot">'+esc(T.foot)+'</p>':'');
       }
       if(s.list) h += '<ul class="feat plain">'+s.list.map(function(x){ return '<li><span>'+esc(x)+'</span></li>'; }).join('')+'</ul>';
-      if(s.figs) h += '<div class="cs-figs">'+s.figs.map(function(f){ return '<figure><img src="assets/proj/'+f.src+'.webp" alt="'+esc(f.alt)+'" loading="lazy"><figcaption class="mono dim">'+esc(f.cap)+'</figcaption></figure>'; }).join('')+'</div>';
+      if(s.figs) h += '<div class="cs-figs">'+s.figs.map(function(f){ return '<figure><img src="assets/proj/'+f.src+'.webp" alt="'+esc(f.alt)+'" loading="lazy"><figcaption>'+esc(f.cap)+'</figcaption></figure>'; }).join('')+'</div>';
       if(s.steps) h += '<ol class="steps">'+s.steps.map(function(x){ return '<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></li>'; }).join('')+'</ol>';
-      if(s.features) h += '<ul class="feat">'+s.features.map(function(x){ return '<li><span>'+esc(x[0])+'</span><span class="badge '+x[1]+'">'+(x[1]==='built'?'Built':'Planned')+'</span></li>'; }).join('')+'</ul><p class="mono dim" style="margin-top:12px">“Planned” means not implemented yet. Items move to “Built” only when they work.</p>';
+      if(s.features) h += '<ul class="feat">'+s.features.map(function(x){ return '<li><span>'+esc(x[0])+'</span><span class="badge '+x[1]+'">'+(x[1]==='built'?'Built':'Planned')+'</span></li>'; }).join('')+'</ul><p class="tech" style="margin-top:12px">“Planned” means not implemented yet. Items move to “Built” only when they work.</p>';
       h += '</div></section>';
     });
   } else {
-    h += '<p class="cs-lede">'+esc(p.blurb)+'</p>'+(p.status==='completed'?'':'<aside class="cs-note mono">'+(p.status==='proposed'?'Proposal stage. The diagram above is a concept sketch of an idea, not a model of real tissue or a finished piece.':p.status==='paused'?'Paused. Documentation will be added if the project resumes.':p.status==='in-development'?'In progress. A fuller write-up will be added as there is something solid to show.':'')+'</aside>');
-    h += '<section class="cs-sec"><h2>Details</h2><div class="c"><ul class="feat"><li><span>Status</span><span class="mono">'+SL[p.status]+'</span></li><li><span>Discipline</span><span class="mono">'+esc(catLabels(p))+'</span></li>'+(p.tools.length?'<li><span>Tools</span><span class="mono">'+esc(p.tools.join(', '))+'</span></li>':'')+(p.year?'<li><span>Year</span><span class="mono">'+p.year+'</span></li>':'')+'</ul></div></section>';
+    h += '<p class="cs-lede">'+esc(p.blurb)+'</p>'+(p.status==='completed'?'':'<aside class="cs-note">'+(p.status==='proposed'?'Proposal stage. The diagram above is a concept sketch of an idea, not a model of real tissue or a finished piece.':p.status==='paused'?'Paused. Documentation will be added if the project resumes.':p.status==='in-development'?'In progress. A fuller write-up will be added as there is something solid to show.':'')+'</aside>');
+    h += '<section class="cs-sec"><h2>Details</h2><div class="c"><ul class="feat"><li><span>Status</span><span class="tech">'+SL[p.status]+'</span></li><li><span>Discipline</span><span class="tech">'+esc(catLabels(p))+'</span></li>'+(p.tools.length?'<li><span>Methods</span><span class="tech">'+esc(p.tools.join(', '))+'</span></li>':'')+(p.year?'<li><span>Year</span><span class="tech">'+p.year+'</span></li>':'')+'</ul></div></section>';
   }
   return h;
+}
+function gallery(p, from){
+  return '<section class="cs-sec"><h2>Plates</h2><div class="c"><p class="tech">'+(p.images.length)+' images · select to view full size</p></div></section><div class="cs-gallery" id="csGal">'+
+    p.images.map(function(f,k){ return k<from ? '' : '<figure data-k="'+k+'" tabindex="0" role="button" aria-label="Open image '+(k+1)+' of '+p.images.length+'"><img src="'+img(f)+'" alt="'+esc(p.alts[k])+'" loading="lazy"><figcaption>'+p.no+'.'+String(k+1).padStart(2,'0')+' — '+esc(p.alts[k])+'</figcaption></figure>'; }).join('')+'</div>';
 }
 function renderProject(id){
   var p = byId(id), v = $('#v-project');
   if(!p){ location.hash = '#archive'; return; }
   var i = P.indexOf(p), n = P[(i+1)%P.length];
-  var h = '<div class="wrap cs-top" style="'+style(p)+'"><a class="back mono" href="#archive">← Archive</a>'+
-    '<div class="cs-title"><h1 tabindex="-1">'+esc(p.title).replace(/^(\S+)/, '<i>$1</i>')+'</h1><div class="cs-meta"><span class="mono">No. '+p.no+'</span>'+meta(p)+(p.tools.length?'<span class="mono dim">Tools: '+esc(p.tools.join(', '))+'</span>':'')+'</div></div>'+
-    '<p class="ser" style="font-size:clamp(20px,2.2vw,30px);margin-top:16px">'+esc(p.sub)+'</p>'+
-    artHeader(p)+'<div class="cs-body">';
+  var art = !SCI(p) && p.images.length && !p.special;
+  var cls = SCI(p) ? 'cs-sci' : (art ? 'cs-artp' : 'cs-misc');
+  var h = '<div class="wrap cs-top '+cls+'" style="'+style(p)+'"><a class="back tech" href="#archive">← Archive</a>'+
+    '<div class="cs-head"><div class="cs-title"><p class="tech"><span class="stamp">'+p.no+'</span></p><h1 class="'+(art?'':'disp')+'" tabindex="-1">'+esc(p.title)+'</h1>'+
+    '<p class="cs-meta tech"><span>'+esc(p.field)+'</span><span>'+SL[p.status]+'</span>'+(p.year?'<span>'+p.year+'</span>':'')+(p.tools.length?'<span>Methods: '+esc(p.tools.join(', '))+'</span>':'')+'</p></div>'+
+    '<p class="cs-sub">'+esc(p.sub)+'</p></div>';
+  if(art) h += '<figure class="cs-hero" data-k="0" tabindex="0" role="button" aria-label="Open image 1 of '+p.images.length+'"><img src="'+img(p.images[0])+'" alt="'+esc(p.alts[0])+'"></figure>';
+  h += artHeader(p)+'<div class="cs-body">';
   if(p.special==='xeci'){
-    h += '<aside class="cs-note mono" style="grid-column:1/13;max-width:46ch">Drag the figure, use the arrow keys, or pick a frame.</aside>'+xeciPage();
+    h += '<aside class="cs-note" style="grid-column:1/13;max-width:52ch">Drag the figure, use the arrow keys, or pick a frame.</aside>'+xeciPage();
   } else if(p.special==='colourlab'){
-    h += '<p class="cs-lede">'+esc(p.blurb)+'</p><aside class="cs-note mono">Carried over from the previous version of this site.</aside>'+
+    h += '<p class="cs-lede">'+esc(p.blurb)+'</p><aside class="cs-note">Carried over from the previous version of this site.</aside>'+
       '<div class="lab" style="grid-column:1/13">'+
-      '<div class="ctl"><label><span class="mono">Hue <b id="lhv">0</b></span><input type="range" id="lh" min="-180" max="180" value="0"></label>'+
-      '<label><span class="mono">Saturation <b id="lsv">100</b></span><input type="range" id="ls" min="0" max="250" value="100"></label>'+
-      '<label><span class="mono">Brightness <b id="lbv">100</b></span><input type="range" id="lb2" min="50" max="150" value="100"></label>'+
-      '<div style="display:flex;gap:8px"><button class="chip" id="lrand">Randomize</button><button class="chip" id="lreset">Reset</button></div></div>'+
-      '<div class="stage"><img id="labImg" src="'+img(p.images[0])+'" alt="'+esc(p.alts[0])+'"><div class="nv"><button class="chip" id="lprev" aria-label="Previous drawing">←</button><span class="mono" id="lcap" aria-live="polite"></span><button class="chip" id="lnext" aria-label="Next drawing">→</button></div></div></div>';
+      '<div class="ctl"><label><span class="tech">Hue <b id="lhv">0</b></span><input type="range" id="lh" min="-180" max="180" value="0"></label>'+
+      '<label><span class="tech">Saturation <b id="lsv">100</b></span><input type="range" id="ls" min="0" max="250" value="100"></label>'+
+      '<label><span class="tech">Brightness <b id="lbv">100</b></span><input type="range" id="lb2" min="50" max="150" value="100"></label>'+
+      '<div style="display:flex;gap:6px"><button class="tbtn" id="lrand">Randomize</button><button class="tbtn" id="lreset">Reset</button></div></div>'+
+      '<div class="stage"><img id="labImg" src="'+img(p.images[0])+'" alt="'+esc(p.alts[0])+'"><div class="nv"><button class="tbtn" id="lprev" aria-label="Previous drawing">←</button><span class="tech" id="lcap" aria-live="polite"></span><button class="tbtn" id="lnext" aria-label="Next drawing">→</button></div></div></div>';
+  } else if(art){
+    h += '<p class="cs-lede">'+esc(p.blurb)+'</p>';
+    if(p.images.length > 1) h += gallery(p, 1);
   } else {
     h += caseBody(p);
     if(p.special==='collage') h += '<section class="cs-sec"><h2>Panel, cut in nine</h2><div class="c"><p>The panel sliced into nine strips that slide against each other as you scroll.</p></div></section><div class="cs-strips" id="strips" role="img" aria-label="The Panel collage cut into nine vertical strips that slide against each other as you scroll"></div>';
-    if(p.images.length){
-      h += '<section class="cs-sec"><h2>Plates</h2><div class="c" style="grid-column:4/13"></div></section><div class="cs-gallery" id="csGal">'+
-        p.images.map(function(f,k){ return '<figure data-k="'+k+'" tabindex="0" role="button" aria-label="Open image '+(k+1)+' of '+p.images.length+'"><img src="'+img(f)+'" alt="'+esc(p.alts[k])+'" loading="lazy"><figcaption class="mono dim">'+esc(p.title)+' · '+(k+1)+'/'+p.images.length+'</figcaption></figure>'; }).join('')+'</div>';
-    }
+    if(p.images.length) h += gallery(p, 0);
   }
-  h += '<div class="next"><span class="mono dim">Next in the archive</span><a href="'+href(n)+'">'+esc(n.title)+' →</a></div></div></div>';
+  h += '<div class="next"><span class="tech">Next in the archive · '+n.no+'</span><a href="'+href(n)+'">'+esc(n.title)+' →</a></div></div></div>';
   v.innerHTML = h;
   initArtHeader(p);
+  window.Graphics.scan(v);
+  window.Halftone.scan(v);
+  reveal($$('.trace', v));
   if(window.__xeciStop) window.__xeciStop();
   if(p.special==='colourlab') initLab(p);
   if(p.special==='xeci') initXeci();
   if(p.special==='collage') initStrips();
-  var gal = $('#csGal');
-  if(gal){
-    var open = function(e){
-      var f = e.target.closest('figure'); if(!f) return;
-      if(e.type==='keydown' && e.key!=='Enter' && e.key!==' ') return;
-      e.preventDefault(); lbOpen(p, +f.getAttribute('data-k'));
-    };
-    gal.addEventListener('click', open); gal.addEventListener('keydown', open);
-  }
   document.title = p.title+' — Fatima Durkovic';
 }
+/* one delegated handler for galleries on any project page */
+(function(){
+  var v = $('#v-project');
+  function open(e){
+    var f = e.target.closest('figure[data-k]'); if(!f) return;
+    if(e.type==='keydown' && e.key!=='Enter' && e.key!==' ') return;
+    var id = location.hash.replace(/^#p-/,''), p = byId(id); if(!p) return;
+    e.preventDefault(); lbOpen(p, +f.getAttribute('data-k'));
+  }
+  v.addEventListener('click', open); v.addEventListener('keydown', open);
+})();
 var stripFn = null;
 function initStrips(){
   var box = $('#strips'), N = 9, strips = [];
+  if(!box) return;
   if(stripFn) window.removeEventListener('scroll', stripFn);
   for(var i=0;i<N;i++){
     var d = document.createElement('div'), mt = (i*37%5)*2.4;
@@ -294,7 +366,7 @@ var lb = { p:null, i:0 };
 function lbShow(){
   var p = lb.p, f = p.images[lb.i];
   $('#lbImg').src = img(f); $('#lbImg').alt = p.alts[lb.i];
-  $('#lbCount').textContent = p.title+' · '+(lb.i+1)+' / '+p.images.length;
+  $('#lbCount').textContent = p.no+' · '+p.title+' · '+(lb.i+1)+' / '+p.images.length;
   $('#lbCap').textContent = p.alts[lb.i];
 }
 function lbOpen(p,i){ lb.p=p; lb.i=i; lbShow(); var d=$('#lb'); if(d.showModal) d.showModal(); else d.setAttribute('open',''); }
@@ -307,15 +379,17 @@ $('#lb').addEventListener('click', function(e){ if(e.target===this) this.close()
 
 /* ---------------- router ---------------- */
 var current = null, homeBuilt = false, archiveBuilt = false;
-var HOME_ANCHORS = {'':'top','home':'top','start':'start','work':'work','about':'about','contact':'contact','exploring':'exploring'};
+var HOME_ANCHORS = {'':'top','home':'top','work':'work','research':'research','development':'development','illustration':'illustration',
+  'animation':'animation','design':'design','catalog':'catalog','about':'about','experience':'experience','contact':'contact'};
+var NAV_OF = {work:'work',research:'work',development:'work',illustration:'work',animation:'work',design:'work',catalog:'work',about:'about',experience:'about',contact:'contact'};
 function setView(name){
   $$('[data-view]').forEach(function(v){ v.hidden = v.getAttribute('data-view')!==name; });
 }
 function route(){
   var h = location.hash.replace(/^#/,''), nav = 'home', view = 'home', anchor = null;
-  if(h in HOME_ANCHORS){ anchor = HOME_ANCHORS[h]; nav = h||'home'; }
-  else if(h==='archive'){ view='archive'; nav='archive'; }
-  else if(h.indexOf('p-')===0 && byId(h.slice(2))){ view='project'; nav='archive'; }
+  if(h in HOME_ANCHORS){ anchor = HOME_ANCHORS[h]; nav = NAV_OF[h] || 'home'; }
+  else if(h==='archive'){ view='archive'; nav='work'; }
+  else if(h.indexOf('p-')===0 && byId(h.slice(2))){ view='project'; nav='work'; }
   else { anchor='top'; }
   var changed = view!==current;
   function go(){
@@ -324,9 +398,9 @@ function route(){
     if(view==='archive' && !archiveBuilt){ archiveBuilt=true; initArchive(); }
     if(view==='project') renderProject(h.slice(2));
     $$('#nav a').forEach(function(a){ if(a.getAttribute('data-nav')===nav) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-    var main = $('#main');
     if(view==='home'){
       document.title = 'Fatima Durkovic';
+      if(changed) fitInline($('#v-home'));
       var t = (anchor && anchor!=='top') ? document.getElementById(anchor) : null;
       if(t) t.scrollIntoView({behavior: (changed||RM)?'auto':'smooth', block:'start'});
       else window.scrollTo(0,0);
@@ -335,25 +409,30 @@ function route(){
       window.scrollTo(0,0);
       var hd = $('#v-'+view+' h1'); if(hd) hd.focus({preventScroll:true});
     }
+    $('#peek').classList.remove('on');
     current = view;
     $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded','false');
+    if(window.__chrome) window.__chrome();
   }
   if(changed && current!==null && !RM){
     var w = $('#wipe'); w.classList.remove('go'); void w.offsetWidth; w.classList.add('go');
-    setTimeout(go, 230);
+    setTimeout(go, 260);
   } else go();
 }
 window.addEventListener('hashchange', route);
-
-/* ---------------- home init ---------------- */
-function buildHome(){
-  renderWork(); renderStatus();
-}
 
 /* ---------------- menu + small things ---------------- */
 $('#menuBtn').addEventListener('click', function(){
   var o = $('#nav').classList.toggle('open'); this.setAttribute('aria-expanded', o);
 });
-
+var rz; addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ fitInline(document); }, 150); });
+window.Graphics.scan(document.querySelector('.foot'));
+initChrome();
 route();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
+  fitInline(document);
+  /* web fonts change section heights: land deep links again once they are in */
+  var h = location.hash.replace(/^#/,''), t = HOME_ANCHORS[h] && HOME_ANCHORS[h] !== 'top' ? document.getElementById(HOME_ANCHORS[h]) : null;
+  if(t && current === 'home' && Math.abs(t.getBoundingClientRect().top) > 4) t.scrollIntoView({block:'start'});
+});
 })();

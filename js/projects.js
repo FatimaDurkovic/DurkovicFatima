@@ -8,6 +8,7 @@
    status   : 'in-development' | 'prototype' | 'paused' | 'proposed' | 'completed'
    cats     : any of  science, software, art, animation, physical, experiment
               (the archive's "In Development" filter reads `status`)
+   field    : one-line discipline shown in indexes (e.g. 'Analytical chemistry')
    color    : one accent per project (from the site palette)
    featured : true = appears in "Selected Work" on the homepage
    images   : files in assets/art/ (leave [] if none yet)
@@ -19,9 +20,9 @@
 ------------------------------------------------------------------- */
 
 window.PALETTE = {
-  paper: '#EEEDE7', off: '#F8F7F2', ink: '#242421',
-  peri: '#9BAED4', olive: '#BAC34E', orange: '#EB8257',
-  lav: '#A89BD8', leaf: '#79AC80', blue: '#3568C9'
+  paper: '#F5F4ED', off: '#EFE0B5', ink: '#171717',
+  peri: '#8FC5E1', olive: '#193DDC', orange: '#193DDC',
+  lav: '#8FC5E1', leaf: '#193DDC', blue: '#193DDC'
 };
 
 window.STATUS_LABEL = {
@@ -43,7 +44,7 @@ window.CATS = {
 
 window.PROJECTS = [
   {
-    id: 'cytoquant', no: '001', title: 'CytoQuant',
+    id: 'cytoquant', field: 'Computational biology', no: '001', title: 'CytoQuant',
     sub: 'Quantitative microscopy analysis & benchmarking',
     cats: ['science', 'software'], status: 'completed', year: '2026',
     tools: ['Python', 'scikit-image', 'SciPy', 'Streamlit', 'pytest'], color: 'blue', accent2: 'leaf', featured: true,
@@ -95,7 +96,7 @@ window.PROJECTS = [
     }
   },
   {
-    id: 'chromatolab', no: '002', title: 'ChromatoLab',
+    id: 'chromatolab', field: 'Analytical chemistry', no: '002', title: 'ChromatoLab',
     sub: 'Benchmarking automated HPLC peak integration',
     cats: ['science', 'software'], status: 'completed', year: '2026',
     tools: ['Python', 'NumPy', 'SciPy', 'pandas', 'Streamlit', 'pytest'], color: 'orange', accent2: 'olive', featured: true,
@@ -148,7 +149,7 @@ window.PROJECTS = [
     }
   },
   {
-    id: 'pathoscape', no: '003', title: 'PathoScape: Beneath the Skin',
+    id: 'pathoscape', field: 'Art-science sculpture', no: '003', title: 'PathoScape: Beneath the Skin',
     sub: 'Art-science sculpture on melanoma progression',
     cats: ['physical', 'science', 'art'], status: 'proposed', year: '2026',
     tools: ['Blender', '3D printing', 'Programming'], color: 'lav', featured: true,
@@ -156,7 +157,7 @@ window.PROJECTS = [
     images: []
   },
   {
-    id: 'neuroimmune', no: '004', title: 'NEUROIMMUNE',
+    id: 'neuroimmune', field: 'Computational biology', no: '004', title: 'NEUROIMMUNE',
     sub: 'Independent computational research',
     cats: ['science', 'software'], status: 'in-development', year: '2026',
     tools: [], color: 'leaf', featured: false,
@@ -164,7 +165,7 @@ window.PROJECTS = [
     images: []
   },
   {
-    id: 'pathophantom', no: '005', title: 'PathoPhantom Studio',
+    id: 'pathophantom', field: 'Digital pathology software', no: '005', title: 'PathoPhantom Studio',
     sub: 'Digital gross pathology benchmarking',
     cats: ['software', 'physical', 'science'], status: 'paused', year: '2026',
     tools: ['Python', 'React', 'Three.js'], color: 'peri', featured: false,
@@ -172,7 +173,7 @@ window.PROJECTS = [
     images: []
   },
   {
-    id: 'title-ix', no: '006', title: 'Title IX Awareness Campaign',
+    id: 'title-ix', field: 'Graphic design', no: '006', title: 'Title IX Awareness Campaign',
     sub: 'Poster, social series and student guide for UConn USG',
     cats: ['art'], status: 'completed', year: '',
     tools: ['Figma', 'Canva'], color: 'blue', featured: true,
@@ -193,7 +194,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: 'collage', no: '007', title: 'Collage',
+    id: 'collage', field: 'Collage', no: '007', title: 'Collage',
     sub: 'Relic, Plains (stained), Panel',
     cats: ['art'], status: 'completed', year: '',
     tools: ['Collage', 'Layered print'], color: 'blue', featured: true,
@@ -207,7 +208,7 @@ window.PROJECTS = [
     special: 'collage'
   },
   {
-    id: 'blocking', no: '008', title: 'Blocking',
+    id: 'blocking', field: 'Illustration', no: '008', title: 'Blocking',
     sub: 'Flat planes of colour first',
     cats: ['art'], status: 'completed', year: '',
     tools: ['Photoshop'], color: 'orange', featured: true,
@@ -220,7 +221,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: 'coloring', no: '009', title: 'Coloring',
+    id: 'coloring', field: 'Illustration', no: '009', title: 'Coloring',
     sub: 'Where flat shapes gain depth',
     cats: ['art'], status: 'completed', year: '',
     tools: ['Digital painting', 'Collage'], color: 'lav', featured: true,
@@ -233,7 +234,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: 'character', no: '010', title: 'Character Work',
+    id: 'character', field: 'Character design', no: '010', title: 'Character Work',
     sub: 'Silhouette, face and personality',
     cats: ['art', 'animation'], status: 'completed', year: '',
     tools: ['Linework', 'Colouring', 'Typography'], color: 'olive', featured: true,
@@ -247,7 +248,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: 'colourlab', no: '011', title: 'Perception of Work',
+    id: 'colourlab', field: 'Interactive experiment', no: '011', title: 'Perception of Work',
     sub: 'Colour-shift experiment',
     cats: ['experiment', 'art'], status: 'completed', year: '',
     tools: ['HTML', 'CSS', 'JavaScript'], color: 'orange', featured: false,
@@ -262,7 +263,7 @@ window.PROJECTS = [
     special: 'colourlab'
   },
   {
-    id: 'xeci', no: '012', title: 'Xeci',
+    id: 'xeci', field: 'Animation', no: '012', title: 'Xeci',
     sub: 'Mockup mascot work',
     cats: ['art', 'animation'], status: 'completed', year: '2026',
     tools: [], color: 'lav', accent2: 'blue', featured: true, special: 'xeci',
