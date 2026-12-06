@@ -32,7 +32,7 @@ var sheet = document.getElementById('sheet');
 var header = document.querySelector('.top');
 var home = document.getElementById('v-home');
 var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-var FONT = "Inter,'Helvetica Neue',Arial,sans-serif";
+var FONT = "'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif";
 var NAME = 'Fatima Durkovic.';
 var COND = 0.8;                 /* horizontal condensing, matches --cond in CSS */
 var TRACK = -0.035;             /* letter-spacing in em, matches CSS */
@@ -277,7 +277,7 @@ function tick(now){
 }
 function fontsReady(){
   if(!document.fonts || !document.fonts.load) return Promise.resolve();
-  var f = Promise.all([document.fonts.load('400 100px Inter'), document.fonts.load('800 100px Inter')]);
+  var f = Promise.all([document.fonts.load('400 100px "Bricolage Grotesque"'), document.fonts.load('800 100px "Bricolage Grotesque"')]);
   return Promise.race([f, new Promise(function(r){ setTimeout(r, 1200); })]);
 }
 

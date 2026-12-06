@@ -12,15 +12,13 @@
    ===================================================================== */
 
 /* ---------- 1 · tokens ---------- */
-@font-face{font-family:'Inter';src:url(../fonts/inter-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Instrument Serif';src:url(../fonts/instrument-serif.woff2) format('woff2');font-style:normal;font-display:swap}
-@font-face{font-family:'Instrument Serif';src:url(../fonts/instrument-serif-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+/* Bricolage Grotesque, variable 200–800 (SIL Open Font License), self-hosted */
+@font-face{font-family:'Bricolage Grotesque';src:url(../fonts/bricolage-grotesque.woff2) format('woff2');font-weight:200 800;font-display:swap}
 
 :root{
   --cobalt:#193DDC; --blue-e:#0000FF; --paper:#F5F4ED; --ink:#171717; --powder:#8FC5E1; --cream:#EFE0B5;
   --line:rgba(23,23,23,.22); --line-soft:rgba(23,23,23,.1);
-  --grot:'Inter','Helvetica Neue',Arial,sans-serif;
-  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --grot:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
   --mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;
   --dx:.6;                 /* display condensing factor */
   --cond:.8;               /* intro condensing factor (matches intro.js) */
@@ -34,16 +32,16 @@
 /* ---------- 2 · type system ---------- */
 /* display: Inter Black, condensed by scaling; width is pre-expanded so lines
    still wrap to the container, and the margin hands the space back */
-/* display: bold grotesk with one italic-serif fragment, from the original site */
+/* display: bold grotesk, mixed case, from the original site */
 .disp{font-family:var(--grot);font-weight:700;letter-spacing:-.055em;line-height:.9;display:block}
 /* condensed caps: kept for the two research titles only */
-.cond{font-family:var(--grot);font-weight:850;text-transform:uppercase;letter-spacing:-.01em;line-height:.8;
+.cond{font-family:var(--grot);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.8;
   display:block;width:calc(100% / var(--dx));margin-right:calc((1 - 1 / var(--dx)) * 100%);
   transform:scaleX(var(--dx));transform-origin:0 0}
 /* inline display word: app.js hands back the width the scaling frees up */
-.disp-i{display:inline-block;font-family:var(--grot);font-weight:850;text-transform:uppercase;letter-spacing:-.01em;line-height:.8;transform:scaleX(var(--dx));transform-origin:0 50%}
-/* expressive: high-contrast italic serif */
-.ser{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.disp-i{display:inline-block;font-family:var(--grot);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.8;transform:scaleX(var(--dx));transform-origin:0 50%}
+/* no italics anywhere on the site */
+i,em,cite,address{font-style:normal}
 /* technical: monospaced metadata */
 .tech{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5;font-weight:500}
 /* rubber stamp: distressed, slightly off-axis */
@@ -205,7 +203,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px var(--gut);margin-top:28px}
 .nums div{border-top:1px solid currentColor;padding-top:6px}
 .nums dt{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
-.nums dd{font-family:var(--grot);font-weight:850;font-size:clamp(36px,3.6vw,62px);line-height:.95;letter-spacing:-.02em;
+.nums dd{font-family:var(--grot);font-weight:800;font-size:clamp(36px,3.6vw,62px);line-height:.95;letter-spacing:-.02em;
   display:inline-block;transform:scaleX(var(--dx));transform-origin:0 50%}
 .p-cq .nums dd{color:var(--powder)}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin-top:24px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
@@ -221,7 +219,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .p-cl__t{grid-column:1/13;margin:18px 0 26px;display:flex;align-items:flex-end;flex-wrap:wrap;line-height:.8}
 .p-cl__t a{display:flex;align-items:baseline;text-decoration:none;max-width:100%}
 .p-cl__t .disp-i{font-size:clamp(60px,10.5vw,190px)}
-.p-cl__t .ser{font-size:clamp(64px,11vw,200px);color:var(--cobalt);line-height:.8}
+.p-cl__t .lab{color:var(--cobalt)}
 .p-cl__fig{grid-column:1/13}
 .p-cl__scope{position:relative;border:1px solid var(--ink);padding:34px 18px 18px;background-color:#fff;
   background-image:linear-gradient(rgba(143,197,225,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(143,197,225,.35) 1px,transparent 1px);background-size:24px 24px}
@@ -246,7 +244,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dev-list{margin:26px var(--gut) 0;border-top:1px solid var(--ink)}
 .dev-r{display:grid;grid-template-columns:70px minmax(0,4fr) minmax(0,3fr) 150px;column-gap:var(--gut);align-items:start;padding:22px 0;border-bottom:1px solid var(--ink)}
 .dev-r .no{font-family:var(--mono);font-size:12px;padding-top:10px}
-.dev-r h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(34px,4vw,64px);line-height:.95;letter-spacing:-.02em}
 .dev-r h3 a{text-decoration:none}
 .dev-r h3 a:hover{color:var(--cobalt)}
 .dev-r .kv{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
@@ -340,7 +337,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plate-c{display:block;background:var(--paper);text-decoration:none;padding:10px}
 .plate-c .th{aspect-ratio:4/3;overflow:hidden;background:var(--cream);display:grid;place-items:center}
 .plate-c .th img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.plate-c .th.gen span{font-family:var(--serif);font-style:italic;font-size:64px;color:var(--cobalt)}
+.plate-c .th.gen span{font-weight:800;font-size:64px;letter-spacing:-.05em;color:var(--cobalt)}
 .plate-c .th.xth{position:relative;background:var(--powder)}
 .plate-c .th.xth img{position:absolute;inset:0;object-fit:contain;padding:6% 0}
 .plate-c .th.xth img:first-child{transform:translate(1.6%,.35%)}
@@ -386,7 +383,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .back:hover{color:var(--cobalt)}
 .cs-title{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:16px;align-items:end;border-top:1px solid var(--ink);padding-top:10px}
 .cs-title h1{grid-column:1/13;font-size:clamp(46px,8.5vw,128px);margin-left:-.03em;overflow-wrap:anywhere}
-.cs-title h1 i{font-family:var(--serif);font-weight:400;color:var(--cobalt);letter-spacing:-.03em}
 .cs-meta{grid-column:1/13;display:flex;flex-wrap:wrap;gap:6px 22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0}
 .cs-sub{font-size:clamp(18px,1.8vw,26px);line-height:1.25;letter-spacing:-.015em;margin-top:16px;max-width:40ch}
 .cs-art{margin-top:clamp(20px,2.6vw,36px);position:relative;overflow:hidden;border:1px solid var(--ink)}
@@ -404,7 +400,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--ink)}
 .steps li{padding:12px;border-right:1px solid var(--ink);min-height:120px;font-size:14px;background:#fff}
 .steps li:last-child{border-right:0}
-.steps b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;color:var(--cobalt);line-height:1;margin-bottom:8px}
+.steps b{display:block;font-weight:700;font-size:22px;letter-spacing:-.03em;color:var(--cobalt);line-height:1;margin-bottom:8px}
 .feat{border-top:1px solid var(--line)}
 .feat li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:10px 0}
 .feat.plain li{display:block}
@@ -531,8 +527,7 @@ dialog.lb::backdrop{background:rgba(23,23,23,.7)}
   .lbl{font-size:9px}
   .sec-h{flex-wrap:wrap}
   .cat-more{order:3;margin:6px 0 0 auto}
-  .p-cl__t .disp-i{font-size:17vw}
-  .p-cl__t .ser{font-size:18vw}
+  .p-cl__t .disp-i{font-size:18vw}
   .l2{display:none}
   .ill-wall .jrow{flex-direction:column}
   .ill-wall .jrow>a{flex:none;width:100%}
