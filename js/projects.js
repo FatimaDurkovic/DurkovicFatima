@@ -149,35 +149,11 @@ window.PROJECTS = [
     }
   },
   {
-    id: 'pathoscape', field: 'Art-science sculpture', no: '003', title: 'PathoScape: Beneath the Skin',
-    sub: 'Art-science sculpture on melanoma progression',
-    cats: ['physical', 'science', 'art'], status: 'proposed', year: '2026',
-    tools: ['Blender', '3D printing', 'Programming'], color: 'lav', featured: true,
-    blurb: 'A proposed interactive translucent arm sculpture showing how melanoma progresses, developed for a UConn IDEA Grant (Summer 2027).',
-    images: []
-  },
-  {
-    id: 'neuroimmune', field: 'Computational biology', no: '004', title: 'NEUROIMMUNE',
-    sub: 'Independent computational research',
-    cats: ['science', 'software'], status: 'in-development', year: '2026',
-    tools: [], color: 'leaf', featured: false,
-    blurb: 'An independent undergraduate project on infection, immune response and neurological complications. It starts with Lyme disease and asks whether a blood gene-expression signature after treatment reproduces across two public cohorts.',
-    images: []
-  },
-  {
-    id: 'pathophantom', field: 'Digital pathology software', no: '005', title: 'PathoPhantom Studio',
-    sub: 'Digital gross pathology benchmarking',
-    cats: ['software', 'physical', 'science'], status: 'paused', year: '2026',
-    tools: ['Python', 'React', 'Three.js'], color: 'peri', featured: false,
-    blurb: 'A software prototype for comparing 3D reconstructions of synthetic reference specimens. Currently paused.',
-    images: []
-  },
-  {
-    id: 'title-ix', field: 'Graphic design', no: '006', title: 'Title IX Awareness Campaign',
-    sub: 'Poster, social series and student guide for UConn USG',
+    id: 'title-ix', field: 'Graphic design', no: '003', title: 'Title IX Awareness Campaign',
+    sub: 'Not affiliated with UConn USG, made as prototypes',
     cats: ['art'], status: 'completed', year: '',
     tools: ['Figma', 'Canva'], color: 'blue', featured: true,
-    blurb: 'A poster, a four-card social series and a six-slide guide on student rights and support, designed for UConn USG as mockups.',
+    blurb: 'A poster, a four-card social series and a six-slide guide on student rights and support.',
     images: ['mockup-1','mockup-2','mockup-3','mockup-4','mockup-5','mockup-6','mockup-7','mockup-8','mockup-9','mockup-10','mockup-11'],
     alts: [
       'Poster reading Community Helps Us All, with a stadium photograph and the UConn husky mark',
@@ -194,11 +170,11 @@ window.PROJECTS = [
     ]
   },
   {
-    id: 'collage', field: 'Collage', no: '007', title: 'Collage',
+    id: 'collage', field: 'Collage', no: '004', title: 'Collage',
     sub: 'Relic, Plains (stained), Panel',
     cats: ['art'], status: 'completed', year: '',
     tools: ['Collage', 'Layered print'], color: 'blue', featured: true,
-    blurb: 'Collages built from scans, stained slides and circuit boards: a haloed figure in circuitry, a plains landscape made of tissue slides, and a translucent panel carrying a brain scan, a map and a chart.',
+    blurb: 'Collage work',
     images: ['collage-relic','collage-plains','collage-panel'],
     alts: [
       'Relic: blue circuit board with gold traces forming a haloed figure, beside a flat blue block on cream paper',
@@ -208,11 +184,11 @@ window.PROJECTS = [
     special: 'collage'
   },
   {
-    id: 'blocking', field: 'Illustration', no: '008', title: 'Blocking',
-    sub: 'Flat planes of colour first',
+    id: 'blocking', field: 'Illustration', no: '005', title: 'Blocking',
+    sub: '',
     cats: ['art'], status: 'completed', year: '',
     tools: ['Photoshop'], color: 'orange', featured: true,
-    blurb: 'Large, flat planes of colour set the composition before any detail goes in. Hard edges and halftone texture give these three pieces a bold, graphic mood.',
+    blurb: '',
     images: ['blocking-1','blocking-2','blocking-3'],
     alts: [
       'Painted bass leaping across a yellow oval with red lettering, in saturated blues and greens',
@@ -221,11 +197,11 @@ window.PROJECTS = [
     ]
   },
   {
-    id: 'coloring', field: 'Illustration', no: '009', title: 'Coloring',
-    sub: 'Where flat shapes gain depth',
+    id: 'coloring', field: 'Illustration', no: '006', title: 'Coloring',
+    sub: '',
     cats: ['art'], status: 'completed', year: '',
     tools: ['Digital painting', 'Collage'], color: 'lav', featured: true,
-    blurb: 'Layered tones and textures build up light and mood. Each shape is refined and recoloured until the piece reads as one image.',
+    blurb: '',
     images: ['coloring-1','coloring-2','coloring-3'],
     alts: [
       'Anatomical collage of a head in profile with brain, skull and a snake pattern, in blocks of red and teal',
@@ -234,11 +210,11 @@ window.PROJECTS = [
     ]
   },
   {
-    id: 'character', field: 'Character design', no: '010', title: 'Character Work',
-    sub: 'Silhouette, face and personality',
+    id: 'character', field: 'Character design', no: '007', title: 'Character Work',
+    sub: '',
     cats: ['art', 'animation'], status: 'completed', year: '',
     tools: ['Linework', 'Colouring', 'Typography'], color: 'olive', featured: true,
-    blurb: 'Model sheets, expression studies and bold colour choices, exploring how a figure keeps a readable silhouette and a consistent face across poses.',
+    blurb: '',
     images: ['character-1','character-2','character-3','character-4'],
     alts: [
       'Character sheet of a girl with an orange ponytail and brown shirt, with expression studies and the letters PSY',
@@ -248,7 +224,7 @@ window.PROJECTS = [
     ]
   },
   {
-    id: 'colourlab', field: 'Interactive experiment', no: '011', title: 'Perception of Work',
+    id: 'colourlab', field: 'Interactive experiment', no: '008', title: 'Perception of Work',
     sub: 'Colour-shift experiment',
     cats: ['experiment', 'art'], status: 'completed', year: '',
     tools: ['HTML', 'CSS', 'JavaScript'], color: 'orange', featured: false,
@@ -263,7 +239,7 @@ window.PROJECTS = [
     special: 'colourlab'
   },
   {
-    id: 'xeci', field: 'Animation', no: '012', title: 'Xeci',
+    id: 'xeci', field: 'Animation', no: '009', title: 'Xeci',
     sub: 'Mockup mascot work',
     cats: ['art', 'animation'], status: 'completed', year: '2026',
     tools: [], color: 'lav', accent2: 'blue', featured: true, special: 'xeci',
@@ -275,8 +251,8 @@ window.PROJECTS = [
 /* Things shown in the "Currently exploring" panel on the home page. */
 window.EXPLORING = {
   updated: '2026-11-30',
-  now:      ['CytoQuant: computational microscopy', 'ChromatoLab: HPLC data analysis', 'NEUROIMMUNE: Lyme disease gene-expression reproducibility'],
+  now:      ['CytoQuant: computational microscopy', 'ChromatoLab: HPLC data analysis'],
   learning: ['Computational biology', 'Image analysis', 'Research methods'],
-  seeking:  ['Hands-on lab research', 'A Summer 2027 research program', 'A research poster from NEUROIMMUNE'],
-  building: ['PathoScape: Beneath the Skin (IDEA Grant, Summer 2027)', 'This website']
+  seeking:  ['Hands-on lab research', 'A Summer 2027 research program'],
+  building: ['This website']
 };

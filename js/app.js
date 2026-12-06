@@ -36,23 +36,6 @@ function fillData(root){
 }
 
 /* ---------------- HOME ---------------- */
-function renderDev(){
-  var art = {pathoscape:'<svg class="strata" viewBox="0 0 800 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Concept diagram: layers with a lesion growing deeper in three stages."></svg>',
-             neuroimmune:'<pre class="helix" aria-hidden="true"></pre>',
-             pathophantom:'<span class="g" data-g="radial" data-seed="31"></span>'};
-  $('#devList').innerHTML = ['neuroimmune','pathoscape','pathophantom'].map(function(id){
-    var p = byId(id);
-    return '<li class="dev-r"><span class="no">'+p.no+'</span><div><h3><a href="'+href(p)+'">'+esc(p.title)+'</a></h3>'+
-      '<p class="tech kv"><span class="stamp">'+SL[p.status]+'</span><span>'+esc(p.field)+'</span><span>'+(p.year||'')+'</span></p></div>'+
-      '<p>'+esc(p.blurb)+'</p><div class="art">'+art[id]+'</div></li>';
-  }).join('');
-  window.strata($('#devList .strata'));
-  window.asciiHelix($('#devList .helix'), {h:12, a:9});
-  var E = window.EXPLORING;
-  function list(h, a){ return '<div><h3 class="tech">'+h+'</h3><ul>'+a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>'; }
-  $('#devNow').innerHTML = list('Current', E.now.concat(E.building)) + list('Learning', E.learning) + list('Next', E.seeking);
-  $('#upd').textContent = E.updated;
-}
 function renderFilm(){
   var X = window.XECI;
   $('#film').innerHTML = X.names.map(function(n,i){
@@ -136,14 +119,15 @@ function initChrome(){
 
 function buildHome(){
   fillData($('#v-home'));
-  renderDev(); renderFilm(); renderTix(); renderCatalog();
+  $('#upd').textContent = window.EXPLORING.updated;
+  renderFilm(); renderTix(); renderCatalog();
   var frames = $$('#film .fr');
   xeciTile($('#xTile'), function(k){ frames.forEach(function(f,i){ f.classList.toggle('on', i===k); }); });
   window.Graphics.scan($('#v-home'));
   window.Halftone.scan($('#v-home'));
   reveal($$('.pl, .sc-f, .p-cl__fit, .contact-grid, .ani-turn'), 'rv');
   reveal($$('.trace'));
-  reveal($$('.dev-r, .facts > div, .exp-r, .lead, .about-lede'), 'rise');
+  reveal($$('.facts > div, .exp-r, .lead, .about-lede'), 'rise');
   fitInline($('#v-home'));
   initPeek($('#catList'));
 }
@@ -156,7 +140,9 @@ function matches(p){
   return p.cats.indexOf(filter)>-1;
 }
 function renderFilters(){
-  var f = [['all','All']].concat(Object.keys(CATS).map(function(k){ return [k,CATS[k]]; })).concat([['in-development','In development']]);
+  var used = Object.keys(CATS).filter(function(k){ return P.some(function(p){ return p.cats.indexOf(k)>-1; }); });
+  var f = [['all','All']].concat(used.map(function(k){ return [k,CATS[k]]; }));
+  if(P.some(function(p){ return p.status==='in-development'; })) f.push(['in-development','In development']);
   $('#filters').innerHTML = f.map(function(x){ return '<button class="tbtn" data-f="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+esc(x[1])+'</button>'; }).join('');
 }
 function renderArchive(){
@@ -269,19 +255,19 @@ function caseBody(p){
   return h;
 }
 function gallery(p, from){
-  return '<section class="cs-sec"><h2>Plates</h2><div class="c"><p class="tech">'+(p.images.length)+' images · select to view full size</p></div></section><div class="cs-gallery" id="csGal">'+
-    p.images.map(function(f,k){ return k<from ? '' : '<figure data-k="'+k+'" tabindex="0" role="button" aria-label="Open image '+(k+1)+' of '+p.images.length+'"><img src="'+img(f)+'" alt="'+esc(p.alts[k])+'" loading="lazy"><figcaption>'+p.no+'.'+String(k+1).padStart(2,'0')+' — '+esc(p.alts[k])+'</figcaption></figure>'; }).join('')+'</div>';
+  return '<section class="cs-sec"><h2>Plates</h2><div class="c"><p class="tech">'+(p.images.length)+' images · select to enlarge</p></div></section><div class="cs-gallery" id="csGal">'+
+    p.images.map(function(f,k){ return k<from ? '' : '<figure data-k="'+k+'" tabindex="0" role="button" aria-label="Open image '+(k+1)+' of '+p.images.length+'"><img src="'+img(f)+'" alt="'+esc(p.alts[k])+'" loading="lazy"><figcaption>'+p.no+'.'+String(k+1).padStart(2,'0')+'</figcaption></figure>'; }).join('')+'</div>';
 }
 function renderProject(id){
   var p = byId(id), v = $('#v-project');
   if(!p){ location.hash = '#archive'; return; }
   var i = P.indexOf(p), n = P[(i+1)%P.length];
-  var art = !SCI(p) && p.images.length && !p.special;
+  var art = !SCI(p) && p.images.length && p.special !== 'colourlab' && p.special !== 'xeci';
   var cls = SCI(p) ? 'cs-sci' : (art ? 'cs-artp' : 'cs-misc');
   var h = '<div class="wrap cs-top '+cls+'" style="'+style(p)+'"><a class="back tech" href="#archive">← Archive</a>'+
-    '<div class="cs-head"><div class="cs-title"><p class="tech"><span class="stamp">'+p.no+'</span></p><h1 class="'+(art?'':'disp')+'" tabindex="-1">'+(art ? esc(p.title) : esc(p.title).replace(/^(\S+)/, '<i>$1</i>'))+'</h1>'+
+    '<div class="cs-head"><div class="cs-title"><p class="tech"><span class="stamp">'+p.no+'</span></p><h1 class="'+(art?'':'disp')+'" tabindex="-1">'+esc(p.title)+'</h1>'+
     '<p class="cs-meta tech"><span>'+esc(p.field)+'</span><span>'+SL[p.status]+'</span>'+(p.year?'<span>'+p.year+'</span>':'')+(p.tools.length?'<span>Methods: '+esc(p.tools.join(', '))+'</span>':'')+'</p></div>'+
-    '<p class="cs-sub">'+esc(p.sub)+'</p></div>';
+    (p.sub ? '<p class="cs-sub">'+esc(p.sub)+'</p>' : '')+'</div>';
   if(art) h += '<figure class="cs-hero" data-k="0" tabindex="0" role="button" aria-label="Open image 1 of '+p.images.length+'"><img src="'+img(p.images[0])+'" alt="'+esc(p.alts[0])+'"></figure>';
   h += artHeader(p)+'<div class="cs-body">';
   if(p.special==='xeci'){
@@ -295,8 +281,9 @@ function renderProject(id){
       '<div style="display:flex;gap:6px"><button class="tbtn" id="lrand">Randomize</button><button class="tbtn" id="lreset">Reset</button></div></div>'+
       '<div class="stage"><img id="labImg" src="'+img(p.images[0])+'" alt="'+esc(p.alts[0])+'"><div class="nv"><button class="tbtn" id="lprev" aria-label="Previous drawing">←</button><span class="tech" id="lcap" aria-live="polite"></span><button class="tbtn" id="lnext" aria-label="Next drawing">→</button></div></div></div>';
   } else if(art){
-    h += '<p class="cs-lede">'+esc(p.blurb)+'</p>';
+    if(p.blurb) h += '<p class="cs-lede">'+esc(p.blurb)+'</p>';
     if(p.images.length > 1) h += gallery(p, 1);
+    if(p.special==='collage') h += '<section class="cs-sec"><h2>Panel, cut in nine</h2><div class="c"></div></section><div class="cs-strips" id="strips" role="img" aria-label="The Panel collage cut into nine vertical strips that slide against each other as you scroll"></div>';
   } else {
     h += caseBody(p);
     if(p.special==='collage') h += '<section class="cs-sec"><h2>Panel, cut in nine</h2><div class="c"><p>The panel sliced into nine strips that slide against each other as you scroll.</p></div></section><div class="cs-strips" id="strips" role="img" aria-label="The Panel collage cut into nine vertical strips that slide against each other as you scroll"></div>';
@@ -367,7 +354,7 @@ function lbShow(){
   var p = lb.p, f = p.images[lb.i];
   $('#lbImg').src = img(f); $('#lbImg').alt = p.alts[lb.i];
   $('#lbCount').textContent = p.no+' · '+p.title+' · '+(lb.i+1)+' / '+p.images.length;
-  $('#lbCap').textContent = p.alts[lb.i];
+  $('#lbCap').textContent = '';
 }
 function lbOpen(p,i){ lb.p=p; lb.i=i; lbShow(); var d=$('#lb'); if(d.showModal) d.showModal(); else d.setAttribute('open',''); }
 function lbStep(n){ lb.i=(lb.i+n+lb.p.images.length)%lb.p.images.length; lbShow(); }
@@ -379,9 +366,9 @@ $('#lb').addEventListener('click', function(e){ if(e.target===this) this.close()
 
 /* ---------------- router ---------------- */
 var current = null, homeBuilt = false, archiveBuilt = false;
-var HOME_ANCHORS = {'':'top','home':'top','work':'work','research':'research','development':'development','illustration':'illustration',
+var HOME_ANCHORS = {'':'top','home':'top','work':'work','research':'research','illustration':'illustration',
   'animation':'animation','design':'design','catalog':'catalog','about':'about','experience':'experience','contact':'contact'};
-var NAV_OF = {work:'work',research:'work',development:'work',illustration:'work',animation:'work',design:'work',catalog:'work',about:'about',experience:'about',contact:'contact'};
+var NAV_OF = {work:'work',research:'work',illustration:'work',animation:'work',design:'work',catalog:'work',about:'about',experience:'about',contact:'contact'};
 function setView(name){
   $$('[data-view]').forEach(function(v){ v.hidden = v.getAttribute('data-view')!==name; });
 }
