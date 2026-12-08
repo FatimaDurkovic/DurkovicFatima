@@ -253,6 +253,5 @@ window.EXPLORING = {
   updated: '2026-11-30',
   now:      ['CytoQuant: computational microscopy', 'ChromatoLab: HPLC data analysis'],
   learning: ['Computational biology', 'Image analysis', 'Research methods'],
-  seeking:  ['Hands-on lab research', 'A Summer 2027 research program'],
   building: ['This website']
 };
